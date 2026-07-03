@@ -2,10 +2,16 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { dict, type Strings } from './i18n'
 import { money as fmtMoney, fmt } from './format'
+import {
+  applyPromoAction, completePurchaseAction, scheduleWishSync, submitRepairAction,
+} from './actions'
 import type {
-  CartCustom, CartItem, ChatMsg, Lang, NotifPref, PayMethod,
-  ProductType, Screen, SetTab, Theme,
+  AdminTab, CartCustom, CartItem, ChatMsg, CkForm, Lang, NotifPref, PayMethod,
+  ProductType, PromoState, RrForm, Screen, SetTab, Theme,
 } from './types'
+
+const CK_FORM_DEFAULT: CkForm = { fullName: 'Omar Al Farsi', phone: '50 123 4567', emirate: 'Dubai', area: 'Dubai Marina', street: 'Silver Tower, Apt 402' }
+const RR_FORM_DEFAULT: RrForm = { deviceModel: '', issue: '', date: '', timeSlot: 'morning', location: 'CityLight – Dubai Mall (Level 2)' }
 
 const TOAST_MS = 2200
 const CHAT_MS = 1100
@@ -37,10 +43,22 @@ export interface AppState {
   pay: PayMethod
   ckStep: number
   ckDone: boolean
+  ckForm: CkForm
+  ckErrors: Partial<Record<keyof CkForm, string>>
+  ckError: string
+  ckSubmitting: boolean
+  lastOrderNum: string
+  promo: PromoState | null
+  promoError: string
   showPw: boolean
   rrType: string
   rrMethod: string
   rrDone: boolean
+  rrForm: RrForm
+  rrErrors: Partial<Record<keyof RrForm, string>>
+  rrError: string
+  rrSubmitting: boolean
+  lastTicket: string
   twoFA: boolean
   catType: ProductType
   setTab: SetTab
@@ -58,6 +76,7 @@ export interface AppState {
   invoiceOpen: boolean
   notifOpen: number
   notifSeen: Record<number, boolean>
+  adminTab: AdminTab
 
   // ---- actions ----
   go: (screen: Screen) => void
@@ -85,10 +104,13 @@ export interface AppState {
   setPdStorage: (i: number) => void
   setPay: (id: PayMethod) => void
   setCkStep: (n: number) => void
+  setCkField: (field: keyof CkForm, value: string) => void
+  applyPromo: (code: string, subtotal: number) => void
   goCheckout: () => void
   completePurchase: () => void
   setRrType: (id: string) => void
   setRrMethod: (id: string) => void
+  setRrField: (field: keyof RrForm, value: string) => void
   submitRepair: () => void
   togglePw: () => void
   doLogin: () => void
@@ -109,6 +131,7 @@ export interface AppState {
   closeInvoice: () => void
   reorder: (orderKey: string, items: { name: string; price: number; sub: string; img: string; qty: number }[]) => void
   toggleNotif: (i: number) => void
+  setAdminTab: (tab: AdminTab) => void
 }
 
 export const useStore = create<AppState>()(
@@ -137,10 +160,22 @@ export const useStore = create<AppState>()(
       pay: 'card',
       ckStep: 1,
       ckDone: false,
+      ckForm: { ...CK_FORM_DEFAULT },
+      ckErrors: {},
+      ckError: '',
+      ckSubmitting: false,
+      lastOrderNum: '',
+      promo: null,
+      promoError: '',
       showPw: false,
       rrType: 'phone',
       rrMethod: 'store',
       rrDone: false,
+      rrForm: { ...RR_FORM_DEFAULT },
+      rrErrors: {},
+      rrError: '',
+      rrSubmitting: false,
+      lastTicket: '',
       twoFA: true,
       catType: 'phones',
       setTab: 'profile',
@@ -158,6 +193,7 @@ export const useStore = create<AppState>()(
       invoiceOpen: false,
       notifOpen: -1,
       notifSeen: {},
+      adminTab: 'dash',
 
       // ---- actions ----
       go: (screen) => { set({ screen }); scrollTop() },
@@ -185,7 +221,7 @@ export const useStore = create<AppState>()(
       incItem: (id) => set((s) => ({ cart: s.cart.map((c) => (c.id === id ? { ...c, qty: c.qty + 1 } : c)) })),
       decItem: (id) => set((s) => ({ cart: s.cart.map((c) => (c.id === id ? { ...c, qty: Math.max(1, c.qty - 1) } : c)) })),
       removeItem: (id) => set((s) => ({ cart: s.cart.filter((c) => c.id !== id) })),
-      toggleWish: (id) => set((s) => ({ wish: { ...s.wish, [id]: !s.wish[id] } })),
+      toggleWish: (id) => { set((s) => ({ wish: { ...s.wish, [id]: !s.wish[id] } })); scheduleWishSync(get) },
 
       setSort: (sort) => set({ sort }),
       setPriceMax: (n) => set({ priceMax: n }),
@@ -199,12 +235,15 @@ export const useStore = create<AppState>()(
 
       setPay: (id) => set((s) => ({ pay: id, ckStep: Math.max(2, s.ckStep) })),
       setCkStep: (n) => set({ ckStep: n }),
-      goCheckout: () => { set({ ckStep: 1, ckDone: false }); get().go('checkout') },
-      completePurchase: () => { set({ ckDone: true }); scrollTop() },
+      setCkField: (field, value) => set((s) => ({ ckForm: { ...s.ckForm, [field]: value }, ckErrors: { ...s.ckErrors, [field]: undefined } })),
+      applyPromo: (code, subtotal) => { void applyPromoAction(set, get, code, subtotal) },
+      goCheckout: () => { set({ ckStep: 1, ckDone: false, ckError: '', ckErrors: {} }); get().go('checkout') },
+      completePurchase: () => { void completePurchaseAction(set, get) },
 
       setRrType: (id) => set({ rrType: id }),
       setRrMethod: (id) => set({ rrMethod: id }),
-      submitRepair: () => { set({ rrDone: true }); scrollTop(); get().toastKey('rrSuccess') },
+      setRrField: (field, value) => set((s) => ({ rrForm: { ...s.rrForm, [field]: value }, rrErrors: { ...s.rrErrors, [field]: undefined } })),
+      submitRepair: () => { void submitRepairAction(set, get) },
 
       togglePw: () => set((s) => ({ showPw: !s.showPw })),
       doLogin: () => { get().go('settings'); get().toastKey('loggedIn') },
@@ -246,6 +285,7 @@ export const useStore = create<AppState>()(
         get().go('cart')
       },
       toggleNotif: (i) => set((s) => ({ notifOpen: s.notifOpen === i ? -1 : i, notifSeen: { ...s.notifSeen, [i]: true } })),
+      setAdminTab: (tab) => set({ adminTab: tab }),
     }),
     {
       name: 'citylight-app',

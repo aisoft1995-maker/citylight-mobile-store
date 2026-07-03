@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { useStore } from '../app/store'
+import { useAuth } from '../app/authStore'
+import { USE_MOCK } from '../app/env'
 import type { Screen } from '../app/types'
 import { Header } from './Header'
 import { Footer } from './Footer'
@@ -26,9 +28,10 @@ import { Policy } from '../screens/Policy'
 import { Notifications } from '../screens/Notifications'
 import { Contact } from '../screens/Contact'
 import { OrderDetail } from '../screens/OrderDetail'
+import { Admin } from '../screens/admin/Admin'
 import { InvoiceModal } from './InvoiceModal'
 
-const SCREENS: Record<Screen, () => JSX.Element> = {
+const SCREENS: Record<Screen, () => JSX.Element | null> = {
   home: Home,
   browse: Browse,
   product: Product,
@@ -49,6 +52,7 @@ const SCREENS: Record<Screen, () => JSX.Element> = {
   notifs: Notifications,
   contact: Contact,
   orderDetail: OrderDetail,
+  admin: Admin,
 }
 
 export function App() {
@@ -63,6 +67,11 @@ export function App() {
     document.documentElement.lang = lang
     document.documentElement.dir = dir
   }, [lang, dir])
+
+  // Restore the session from the httpOnly cookie once on load (live mode only).
+  useEffect(() => {
+    if (!USE_MOCK) void useAuth.getState().hydrate()
+  }, [])
 
   // Hero autoplay — only while on Home; paused on hover/focus and for reduced-motion users.
   useEffect(() => {

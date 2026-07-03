@@ -25,7 +25,7 @@ export function Repair() {
   ]
 
   return (
-    <section style={{ animation: 'clFade .35s ease', maxWidth: 1280, margin: '0 auto', padding: '32px 24px 56px' }}>
+    <section style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', maxWidth: 1280, margin: '0 auto', padding: '32px 24px 56px' }}>
       <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 26px', display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center' }}>
         <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>{t.trackYourRepair}</h1>
         <p style={{ margin: 0, fontSize: 14, color: 'var(--muted)' }}>{t.repairSubtitle}</p>

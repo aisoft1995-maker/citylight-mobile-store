@@ -20,7 +20,7 @@ export function Cart() {
   const qtyBtn = { width: 28, height: 28, border: 'none', background: 'none', color: 'var(--pri)', fontSize: 16, fontWeight: 700, cursor: 'pointer', borderRadius: 999 } as const
 
   return (
-    <section style={{ animation: 'clFade .35s ease', maxWidth: 1280, margin: '0 auto', padding: '32px 24px 56px' }}>
+    <section style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', maxWidth: 1280, margin: '0 auto', padding: '32px 24px 56px' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 22 }}>
         <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>{t.yourCart}</h1>
         <span style={{ fontSize: 14, color: 'var(--muted)' }}>{count} {t.items}</span>

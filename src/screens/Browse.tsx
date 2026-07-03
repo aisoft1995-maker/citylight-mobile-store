@@ -68,7 +68,7 @@ export function Browse() {
   const curTenK = ar ? '+10,000 د.إ' : 'AED 10,000+'
 
   return (
-    <section style={{ animation: 'clFade .35s ease', maxWidth: 1440, margin: '0 auto', padding: '28px 24px 56px' }}>
+    <section style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', maxWidth: 1440, margin: '0 auto', padding: '28px 24px 56px' }}>
       <nav style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, color: 'var(--muted)', marginBottom: 22 }}>
         <button type="button" className="navLink" onClick={() => go('home')} style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit', color: 'inherit' }}>{t.home}</button>
         <Icon name={chev} size={16} />

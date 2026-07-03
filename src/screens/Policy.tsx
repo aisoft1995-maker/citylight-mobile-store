@@ -11,7 +11,7 @@ export function Policy() {
   ]
 
   return (
-    <section style={{ animation: 'clFade .35s ease', maxWidth: 860, margin: '0 auto', padding: '32px 24px 56px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <section style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', maxWidth: 860, margin: '0 auto', padding: '32px 24px 56px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ textAlign: 'center', marginBottom: 14 }}>
         <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>{t.policyTitle}</h1>
         <p style={{ margin: '6px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t.policySub}</p>

@@ -1,4 +1,6 @@
 import { useFmt, useStore, useT } from '../app/store'
+import { useAuth } from '../app/authStore'
+import { USE_MOCK } from '../app/env'
 import { Icon } from './Icon'
 import { SearchBox } from './SearchBox'
 import { TopNav } from './TopNav'
@@ -14,6 +16,8 @@ export function Header() {
   const toggleLang = useStore((s) => s.toggleLang)
   const toggleTheme = useStore((s) => s.toggleTheme)
   const go = useStore((s) => s.go)
+  const user = useAuth((s) => s.user)
+  const accountDest = !USE_MOCK && user ? 'settings' : 'login'
 
   const cartCount = cart.reduce((a, c) => a + c.qty, 0)
   const notifUnread = !notifRead && !(notifSeen[0] && notifSeen[1])
@@ -57,7 +61,7 @@ export function Header() {
               <span style={{ position: 'absolute', top: 4, insetInlineEnd: 2, background: 'var(--amber)', color: 'var(--amberInk)', fontSize: 10, fontWeight: 700, minWidth: 16, height: 16, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 4px' }}>{fmt(cartCount)}</span>
             )}
           </button>
-          <button className="hoverTint" onClick={() => go('login')} aria-label={t.account} style={iconBtn}>
+          <button className="hoverTint" onClick={() => go(accountDest)} aria-label={t.account} style={iconBtn}>
             <Icon name="person" size={21} />
           </button>
         </div>

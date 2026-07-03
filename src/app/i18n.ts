@@ -114,7 +114,26 @@ export const en = {
   contactTitle: 'Contact Us', contactSub: "We'd love to hear from you — our team replies within 24 hours.", sendMessage: 'Send us a Message', yourName: 'Your Name', subject: 'Subject', subjOrder: 'Order Inquiry', subjRepair: 'Repair Inquiry', subjProduct: 'Product Question', subjOther: 'Other', message: 'Message', messagePh: 'How can we help?', send: 'Send Message', sentMsg: 'Message sent! We will get back to you shortly.', getInTouch: 'Get in Touch', callUs: 'Call Us', emailUs: 'Email Us', ourStores: 'Our Stores', openDaily: 'Open daily 10:00 AM – 12:00 AM', dubaiMallAddr: 'Level 2, Dubai Mall, Downtown Dubai', yasMallAddr: 'Ground Floor, Yas Mall, Abu Dhabi',
   rights: '© 2024 CityLight Mobile. All rights reserved.',
   cartSub1: 'Natural Titanium | Dubai Mall Exclusive', cartSub2: 'High-Fidelity Audio | Active Noise Cancellation', cartSub3: '49mm Titanium Case | Blue Ocean Band',
-  ck1sub: 'Natural Titanium, 256GB', searching: 'Showing latest result for CL-88291'
+  ck1sub: 'Natural Titanium, 256GB', searching: 'Showing latest result for CL-88291',
+  errRequired: 'Required', errEmail: 'Enter a valid email', errPhone: 'Enter a valid phone number',
+  errPasswordLen: 'Password must be at least 8 characters', errPasswordMatch: 'Passwords do not match',
+  errIssueShort: 'Please describe the issue in more detail', errModelShort: 'Enter the device model',
+  errPromoInvalid: 'Invalid or expired promo code', errNetwork: 'Something went wrong. Try again.',
+  errUnpurchasable: "Some items in your cart can't be purchased online. Remove them and try again.",
+  loadingLbl: 'Please wait…', discountLbl: 'Discount', logoutLbl: 'Log out',
+  trackingLookupLbl: 'Enter order number', trackingNotFound: 'No order found with that number.', trackingCancelled: 'Cancelled',
+  adminPanel: 'Admin Panel', adminTitle: 'CityLight Admin', adminSubtitle: 'Manage store operations',
+  adminDash: 'Dashboard', adminProducts: 'Products', adminOrders: 'Orders', adminRepairs: 'Repairs', adminPromos: 'Promos', adminMessages: 'Messages', adminSettings: 'Settings',
+  revenue: 'Revenue', ordersToday: 'Orders Today', totalOrders: 'Total Orders', pendingRepairs: 'Pending Repairs', unhandledMsgs: 'Unhandled Messages', activeProducts: 'Active Products', statusBreakdown: 'Status Breakdown',
+  retry: 'Retry', loadFailed: 'Failed to load. Please try again.', allFilter: 'All', adminSave: 'Save', cancelBtn: 'Cancel', confirmDelete: 'Delete this item?',
+  activeLbl: 'Active', inactiveLbl: 'Inactive', guestLbl: 'Guest', markHandled: 'Mark handled', markUnhandled: 'Mark unhandled', expandMsg: 'View message', adminDenied: 'Admin access only',
+  colName: 'Name', colBrand: 'Brand', colType: 'Type', colPrice: 'Price', colBadge: 'Badge', colStatus: 'Status', colCustomer: 'Customer', colDate: 'Date', colTotal: 'Total', colCode: 'Code', colValue: 'Value', colActions: 'Actions', colMin: 'Min Spend', colExpires: 'Expires',
+  osPlaced: 'Placed', osProcessing: 'Processing', osShipped: 'Shipped', osOutForDelivery: 'Out for Delivery', osDelivered: 'Delivered', osCancelled: 'Cancelled',
+  rpReceived: 'Received', rpDiagnosing: 'Diagnosing', rpRepairing: 'Repairing', rpReady: 'Ready', rpCompleted: 'Completed', rpCancelled: 'Cancelled',
+  addNewProduct: 'Add Product', editProduct: 'Edit Product',
+  fldId: 'Product ID (slug)', fldType: 'Type', fldBrand: 'Brand', fldName: 'Name', fldPrice: 'Price (AED)', fldWas: 'Was Price (AED)', fldBadge: 'Badge (new/sale)', fldBnpl: 'BNPL Label', fldMo: 'Monthly (AED)', fldImg: 'Image Key', fldRevs: 'Reviews', fldSpecs: 'Specs (one per line)', fldGallery: 'Gallery Keys (one per line)',
+  addNewPromo: 'Add Promo', editPromo: 'Edit Promo', fldCode: 'Code', fldPromoType: 'Type', fldValue: 'Value', fldMinSpend: 'Min Spend (AED)', fldExpires: 'Expires At', promoPercent: 'Percent', promoFixed: 'Fixed', promoBadgeOff: 'Disabled',
+  setVat: 'VAT Rate (%)', setBnpl: 'Show BNPL Options', setLocations: 'Store Locations (comma-separated)', setStoreCards: 'Store Cards', setStoreCardsHint: 'One per line: Name | Address | Hours', settingsSaved: 'Settings saved'
 }
 
 export type Strings = Record<keyof typeof en, string>
@@ -231,7 +250,26 @@ export const ar: Strings = {
   contactTitle: 'اتصل بنا', contactSub: 'يسعدنا تواصلك معنا — فريقنا يرد خلال 24 ساعة.', sendMessage: 'أرسل لنا رسالة', yourName: 'الاسم', subject: 'الموضوع', subjOrder: 'استفسار عن طلب', subjRepair: 'استفسار عن إصلاح', subjProduct: 'سؤال عن منتج', subjOther: 'أخرى', message: 'الرسالة', messagePh: 'كيف يمكننا مساعدتك؟', send: 'إرسال الرسالة', sentMsg: 'تم إرسال رسالتك! سنتواصل معك قريباً.', getInTouch: 'تواصل معنا', callUs: 'اتصل بنا هاتفياً', emailUs: 'راسلنا عبر البريد', ourStores: 'متاجرنا', openDaily: 'يومياً من 10:00 صباحاً حتى 12:00 منتصف الليل', dubaiMallAddr: 'المستوى 2، دبي مول، وسط مدينة دبي', yasMallAddr: 'الطابق الأرضي، ياس مول، أبوظبي',
   rights: '© 2024 سيتي لايت موبايل. جميع الحقوق محفوظة.',
   cartSub1: 'تيتانيوم طبيعي | حصرياً في دبي مول', cartSub2: 'صوت عالي الدقة | إلغاء نشط للضوضاء', cartSub3: 'هيكل تيتانيوم 49مم | سوار المحيط الأزرق',
-  ck1sub: 'تيتانيوم طبيعي، 256GB', searching: 'عرض أحدث نتيجة للتذكرة CL-88291'
+  ck1sub: 'تيتانيوم طبيعي، 256GB', searching: 'عرض أحدث نتيجة للتذكرة CL-88291',
+  errRequired: 'مطلوب', errEmail: 'أدخل بريداً إلكترونياً صحيحاً', errPhone: 'أدخل رقم هاتف صحيح',
+  errPasswordLen: 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل', errPasswordMatch: 'كلمتا المرور غير متطابقتين',
+  errIssueShort: 'يرجى وصف المشكلة بمزيد من التفاصيل', errModelShort: 'أدخل موديل الجهاز',
+  errPromoInvalid: 'كود الخصم غير صالح أو منتهي الصلاحية', errNetwork: 'حدث خطأ ما. حاول مرة أخرى.',
+  errUnpurchasable: 'بعض المنتجات في سلتك غير متاحة للشراء عبر الإنترنت. أزلها وحاول مجدداً.',
+  loadingLbl: 'يرجى الانتظار…', discountLbl: 'الخصم', logoutLbl: 'تسجيل الخروج',
+  trackingLookupLbl: 'أدخل رقم الطلب', trackingNotFound: 'لا يوجد طلب بهذا الرقم.', trackingCancelled: 'ملغى',
+  adminPanel: 'لوحة الإدارة', adminTitle: 'إدارة سيتي لايت', adminSubtitle: 'إدارة عمليات المتجر',
+  adminDash: 'لوحة المعلومات', adminProducts: 'المنتجات', adminOrders: 'الطلبات', adminRepairs: 'الإصلاحات', adminPromos: 'أكواد الخصم', adminMessages: 'الرسائل', adminSettings: 'الإعدادات',
+  revenue: 'الإيرادات', ordersToday: 'طلبات اليوم', totalOrders: 'إجمالي الطلبات', pendingRepairs: 'إصلاحات قيد الانتظار', unhandledMsgs: 'رسائل غير معالجة', activeProducts: 'منتجات نشطة', statusBreakdown: 'توزيع الحالات',
+  retry: 'إعادة المحاولة', loadFailed: 'فشل التحميل. حاول مرة أخرى.', allFilter: 'الكل', adminSave: 'حفظ', cancelBtn: 'إلغاء', confirmDelete: 'حذف هذا العنصر؟',
+  activeLbl: 'نشط', inactiveLbl: 'غير نشط', guestLbl: 'زائر', markHandled: 'تعليم كمعالَج', markUnhandled: 'تعليم كغير معالَج', expandMsg: 'عرض الرسالة', adminDenied: 'الوصول للمشرفين فقط',
+  colName: 'الاسم', colBrand: 'العلامة', colType: 'النوع', colPrice: 'السعر', colBadge: 'الشارة', colStatus: 'الحالة', colCustomer: 'العميل', colDate: 'التاريخ', colTotal: 'الإجمالي', colCode: 'الكود', colValue: 'القيمة', colActions: 'إجراءات', colMin: 'الحد الأدنى', colExpires: 'ينتهي',
+  osPlaced: 'تم الطلب', osProcessing: 'قيد المعالجة', osShipped: 'تم الشحن', osOutForDelivery: 'قيد التوصيل', osDelivered: 'تم التسليم', osCancelled: 'ملغى',
+  rpReceived: 'مستلم', rpDiagnosing: 'قيد الفحص', rpRepairing: 'قيد الإصلاح', rpReady: 'جاهز', rpCompleted: 'مكتمل', rpCancelled: 'ملغى',
+  addNewProduct: 'إضافة منتج', editProduct: 'تعديل المنتج',
+  fldId: 'معرّف المنتج', fldType: 'النوع', fldBrand: 'العلامة', fldName: 'الاسم', fldPrice: 'السعر (د.إ)', fldWas: 'السعر السابق (د.إ)', fldBadge: 'الشارة (new/sale)', fldBnpl: 'وصف التقسيط', fldMo: 'شهرياً (د.إ)', fldImg: 'مفتاح الصورة', fldRevs: 'التقييمات', fldSpecs: 'المواصفات (سطر لكل بند)', fldGallery: 'مفاتيح المعرض (سطر لكل مفتاح)',
+  addNewPromo: 'إضافة كود', editPromo: 'تعديل الكود', fldCode: 'الكود', fldPromoType: 'النوع', fldValue: 'القيمة', fldMinSpend: 'الحد الأدنى (د.إ)', fldExpires: 'تاريخ الانتهاء', promoPercent: 'نسبة', promoFixed: 'مبلغ ثابت', promoBadgeOff: 'معطّل',
+  setVat: 'نسبة الضريبة (%)', setBnpl: 'إظهار خيارات التقسيط', setLocations: 'مواقع المتاجر (مفصولة بفواصل)', setStoreCards: 'بطاقات المتجر', setStoreCardsHint: 'سطر لكل بطاقة: الاسم | العنوان | الساعات', settingsSaved: 'تم حفظ الإعدادات'
 }
 
 export const dict: Record<Lang, Strings> = { en, ar }

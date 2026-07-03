@@ -1,3 +1,5 @@
+import { useAuth } from '../app/authStore'
+import { USE_MOCK } from '../app/env'
 import { useStore, useT } from '../app/store'
 import type { NotifPref, SetTab } from '../app/types'
 import { Icon } from '../components/Icon'
@@ -27,7 +29,18 @@ export function Settings() {
   const toggleNotifPref = useStore((s) => s.toggleNotifPref)
   const go = useStore((s) => s.go)
   const toastKey = useStore((s) => s.toastKey)
+  const user = useAuth((s) => s.user)
+  const logout = useAuth((s) => s.logout)
   const misc = () => toastKey('savedMsg')
+
+  const authed = !USE_MOCK && !!user
+  const displayName = authed && user ? user.name : t.demoUser
+  const displayEmail = authed && user ? user.email : 'ahmed@example.ae'
+  const nameParts = displayName.trim().split(/\s+/)
+  const firstName = authed ? nameParts[0] || '' : t.demoFirst
+  const lastName = authed ? nameParts.slice(1).join(' ') : t.demoLast
+  const initials = displayName.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
+  const handleLogout = async () => { await logout(); go('login') }
 
   const setTabs: [SetTab, string, string][] = [
     ['profile', 'person', t.profile],
@@ -53,12 +66,12 @@ export function Settings() {
   ]
 
   return (
-    <section data-cl-grid style={{ animation: 'clFade .35s ease', maxWidth: 1280, margin: '0 auto', padding: '32px 24px 56px', display: 'grid', gridTemplateColumns: '290px minmax(0,1fr)', gap: 26, alignItems: 'start' }}>
+    <section data-cl-grid style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', maxWidth: 1280, margin: '0 auto', padding: '32px 24px 56px', display: 'grid', gridTemplateColumns: '290px minmax(0,1fr)', gap: 26, alignItems: 'start' }}>
       {/* sidebar */}
       <div style={{ background: 'var(--card)', border: '1px solid var(--line2)', borderRadius: 18, boxShadow: 'var(--shadow)', padding: 16, display: 'flex', flexDirection: 'column', gap: 6 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--skySoft)', borderRadius: 12, padding: 14, marginBottom: 8 }}>
-          <span style={{ width: 44, height: 44, borderRadius: 999, background: GRAD, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 15 }}>AK</span>
-          <div style={{ minWidth: 0 }}><p style={{ margin: 0, fontSize: 15, fontWeight: 800 }}>{t.demoUser}</p><p style={{ margin: 0, fontSize: 12, color: 'var(--muted)', overflow: 'hidden', textOverflow: 'ellipsis' }}>ahmed@example.ae</p></div>
+          <span style={{ width: 44, height: 44, borderRadius: 999, background: GRAD, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 15 }}>{initials}</span>
+          <div style={{ minWidth: 0 }}><p style={{ margin: 0, fontSize: 15, fontWeight: 800 }}>{displayName}</p><p style={{ margin: 0, fontSize: 12, color: 'var(--muted)', overflow: 'hidden', textOverflow: 'ellipsis' }}>{displayEmail}</p></div>
         </div>
         {setTabs.map(([id, icon, label]) => {
           const on = setTab === id
@@ -68,17 +81,27 @@ export function Settings() {
             </button>
           )
         })}
+        {authed && user?.role === 'admin' && (
+          <button className="hoverTint" onClick={() => go('admin')} style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--ink)', color: 'var(--inkText)', border: 'none', borderRadius: 10, padding: '12px 14px', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', textAlign: 'start', marginTop: 4 }}>
+            <Icon name="admin_panel_settings" size={20} />{t.adminPanel}
+          </button>
+        )}
+        {authed && (
+          <button className="hoverTint" onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'transparent', color: 'var(--err)', border: 'none', borderRadius: 10, padding: '12px 14px', font: 'inherit', fontSize: 14, fontWeight: 600, cursor: 'pointer', textAlign: 'start', marginTop: 4, borderTop: '1px solid var(--line2)' }}>
+            <Icon name="logout" size={20} />{t.logoutLbl}
+          </button>
+        )}
       </div>
 
       {/* content */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <div key={setTab} style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', display: 'flex', flexDirection: 'column', gap: 22 }}>
         {setTab === 'profile' && (
           <div style={card}>
             <h2 style={{ margin: '0 0 22px', fontSize: 21, fontWeight: 800, borderBottom: '1px solid var(--line2)', paddingBottom: 14 }}>{t.personalInfo}</h2>
             <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
-              <label style={labelBox}>{t.firstName}<input className="inputFocus" defaultValue={t.demoFirst} style={field} /></label>
-              <label style={labelBox}>{t.lastName}<input className="inputFocus" defaultValue={t.demoLast} style={field} /></label>
-              <label style={labelBox}>{t.emailAddress}<input className="inputFocus" defaultValue="ahmed@example.ae" style={{ ...field, direction: 'ltr', textAlign: 'start' }} /></label>
+              <label style={labelBox}>{t.firstName}<input className="inputFocus" defaultValue={firstName} style={field} /></label>
+              <label style={labelBox}>{t.lastName}<input className="inputFocus" defaultValue={lastName} style={field} /></label>
+              <label style={labelBox}>{t.emailAddress}<input className="inputFocus" defaultValue={displayEmail} style={{ ...field, direction: 'ltr', textAlign: 'start' }} /></label>
               <label style={labelBox}>{t.phoneNumber}<div style={{ display: 'flex', gap: 8 }}><span style={{ background: 'var(--panel2)', border: '1px solid var(--line)', borderRadius: 12, padding: 12, fontSize: 14, color: 'var(--muted)' }}>+971</span><input className="inputFocus" defaultValue="50 123 4567" style={{ ...field, flex: 1, minWidth: 0, direction: 'ltr', textAlign: 'start' }} /></div></label>
             </div>
             <div style={{ marginTop: 18 }}>

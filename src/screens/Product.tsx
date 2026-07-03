@@ -53,7 +53,7 @@ export function Product() {
   }
 
   return (
-    <section style={{ animation: 'clFade .35s ease', maxWidth: 1280, margin: '0 auto', padding: '24px 24px 56px' }}>
+    <section style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', maxWidth: 1280, margin: '0 auto', padding: '24px 24px 56px' }}>
       <nav style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, color: 'var(--muted)', marginBottom: 20 }}>
         <button type="button" className="navLink" onClick={() => go('home')} style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit', color: 'inherit' }}>{t.home}</button>
         <Icon name={chev} size={16} />
@@ -64,13 +64,13 @@ export function Product() {
       <div data-cl-grid style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.05fr) minmax(0,1fr)', gap: 40, alignItems: 'start' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ position: 'relative', background: 'radial-gradient(130% 105% at 50% 0%, var(--mediaTop) 0%, var(--mediaBg) 80%)', borderRadius: 18, height: 460, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 32, boxShadow: 'var(--shadow)' }}>
-            <div aria-label={pd.name} style={{ width: '100%', height: '100%', backgroundImage: `url('${pdMain}')`, backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }} />
-            <button style={{ position: 'absolute', top: 16, insetInlineEnd: 16, background: 'var(--inkCard)', color: '#fff', border: 'none', borderRadius: 999, padding: 10, cursor: 'pointer', display: 'flex' }}><Icon name="favorite" size={19} /></button>
+            <div key={pdImg} aria-label={pd.name} style={{ width: '100%', height: '100%', backgroundImage: `url('${pdMain}')`, backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)' }} />
+            <button className="pressable" style={{ position: 'absolute', top: 16, insetInlineEnd: 16, background: 'var(--inkCard)', color: '#fff', border: 'none', borderRadius: 999, padding: 10, cursor: 'pointer', display: 'flex' }}><Icon name="favorite" size={19} /></button>
           </div>
           {hasGallery && (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 12 }}>
               {pdImgs.map((src, i) => (
-                <button key={i} onClick={() => setPdImg(i)} style={{ background: 'var(--mediaBg)', border: `2px solid ${i === pdImg ? 'var(--pri)' : 'transparent'}`, borderRadius: 12, height: 84, cursor: 'pointer', padding: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                <button key={i} className="pressable" onClick={() => setPdImg(i)} style={{ background: 'var(--mediaBg)', border: `2px solid ${i === pdImg ? 'var(--pri)' : 'transparent'}`, borderRadius: 12, height: 84, cursor: 'pointer', padding: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                   <div style={{ width: '100%', height: '100%', backgroundImage: `url('${src}')`, backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: 6 }} />
                 </button>
               ))}
@@ -104,7 +104,7 @@ export function Product() {
             <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)' }}>{t.color}: {colorDefs[pdColor].name}</span>
             <div style={{ display: 'flex', gap: 10 }}>
               {colorDefs.map((c, i) => (
-                <button key={i} onClick={() => setPdColor(i)} title={c.name} style={{ width: 34, height: 34, borderRadius: 999, background: c.swatch, border: '2px solid var(--card)', boxShadow: `0 0 0 2px ${i === pdColor ? 'var(--pri)' : 'var(--line)'}`, cursor: 'pointer' }} />
+                <button key={i} className="pressable" onClick={() => setPdColor(i)} title={c.name} style={{ width: 34, height: 34, borderRadius: 999, background: c.swatch, border: '2px solid var(--card)', boxShadow: `0 0 0 2px ${i === pdColor ? 'var(--pri)' : 'var(--line)'}`, cursor: 'pointer' }} />
               ))}
             </div>
           </div>
@@ -113,7 +113,7 @@ export function Product() {
               <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)' }}>{t.storage}</span>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 10 }}>
                 {STORAGE.map((label, i) => (
-                  <button key={label} onClick={() => setPdStorage(i)} style={{ padding: 12, borderRadius: 12, font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', background: i === pdStorage ? 'var(--skySoft)' : 'var(--card)', color: i === pdStorage ? 'var(--pri)' : 'var(--muted)', border: `1.5px solid ${i === pdStorage ? 'var(--pri)' : 'var(--line)'}` }}>{label}</button>
+                  <button key={label} className="pressable" onClick={() => setPdStorage(i)} style={{ padding: 12, borderRadius: 12, font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', background: i === pdStorage ? 'var(--skySoft)' : 'var(--card)', color: i === pdStorage ? 'var(--pri)' : 'var(--muted)', border: `1.5px solid ${i === pdStorage ? 'var(--pri)' : 'var(--line)'}` }}>{label}</button>
                 ))}
               </div>
             </div>

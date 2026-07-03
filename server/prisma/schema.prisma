@@ -1,0 +1,167 @@
+// CityLight backend data model.
+// SQLite provider: Prisma enums are NOT supported here, so enum-like columns
+// are String fields validated with zod at the request boundary. Allowed values
+// are documented in a comment next to each such field.
+// Money fields are integers in AED (whole dirhams). String-array fields (sp,
+// gallery) are stored as JSON strings and parsed back to arrays at the boundary.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  phone     String?
+  role      String   @default("customer") // customer | admin
+  createdAt DateTime @default(now())
+
+  addresses     Address[]
+  orders        Order[]
+  repairs       RepairRequest[]
+  wishlist      WishlistItem[]
+  notifications Notification[]
+}
+
+model Address {
+  id        String  @id @default(cuid())
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName  String
+  phone     String
+  emirate   String
+  area      String
+  street    String
+  isDefault Boolean @default(false)
+
+  @@index([userId])
+}
+
+model Product {
+  id      String  @id // catalog ids: p1/t1/a1/w1/x1 style
+  type    String
+  brand   String
+  name    String
+  price   Int
+  was     Int?
+  badge   String?
+  bnpl    String
+  mo      Int
+  img     String
+  revs    Int
+  sp      String? // JSON string[] of spec bullets
+  gallery String? // JSON string[] of gallery image keys
+  active  Boolean @default(true)
+}
+
+model Order {
+  id        String   @id @default(cuid())
+  num       String   @unique
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  status    String   @default("placed") // placed | processing | shipped | out_for_delivery | delivered | cancelled
+  payMethod String
+  shipName    String
+  shipPhone   String
+  shipEmirate String
+  shipArea    String
+  shipStreet  String
+  subtotal  Int
+  vat       Int
+  total     Int
+  promoCode String?
+  discount  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  items OrderItem[]
+
+  @@index([userId, status])
+}
+
+model OrderItem {
+  id      String @id @default(cuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  name    String
+  sub     String
+  price   Int
+  qty     Int
+  img     String
+}
+
+model RepairRequest {
+  id            String   @id @default(cuid())
+  ticket        String   @unique
+  userId        String?
+  user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  deviceType    String // phone | tablet | acc
+  deviceModel   String
+  issue         String
+  serviceMethod String // store | mail
+  location      String?
+  date          String?
+  timeSlot      String?
+  status        String   @default("received") // received | diagnosing | repairing | ready | completed | cancelled
+  createdAt     DateTime @default(now())
+
+  @@index([userId, status])
+}
+
+model WishlistItem {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+
+  @@unique([userId, productId])
+}
+
+model PromoCode {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  type      String // percent | fixed
+  value     Int
+  minSpend  Int       @default(0)
+  active    Boolean   @default(true)
+  expiresAt DateTime?
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  kind      String // order | offer | repair
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Setting {
+  key   String @id
+  value String // JSON-encoded value
+}
+
+model Counter {
+  name  String @id
+  value Int
+}

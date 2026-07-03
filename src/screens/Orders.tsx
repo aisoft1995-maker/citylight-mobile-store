@@ -22,7 +22,7 @@ export function Orders() {
   })
 
   return (
-    <section style={{ animation: 'clFade .35s ease', maxWidth: 920, margin: '0 auto', padding: '32px 24px 56px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <section style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', maxWidth: 920, margin: '0 auto', padding: '32px 24px 56px', display: 'flex', flexDirection: 'column', gap: 16 }}>
       <h1 style={{ margin: '0 0 6px', fontSize: 26, fontWeight: 800 }}>{t.myOrders}</h1>
       {orders.map((o) => (
         <div key={o.id} style={{ background: 'var(--card)', border: '1px solid var(--line2)', borderRadius: 16, padding: '18px 20px', boxShadow: 'var(--shadow)', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>

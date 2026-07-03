@@ -22,7 +22,7 @@ export function Chat() {
   const quickReplies = [t.qr1, t.qr2, t.qr3]
 
   return (
-    <section style={{ animation: 'clFade .35s ease', maxWidth: 720, margin: '0 auto', padding: '32px 24px 56px' }}>
+    <section style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', maxWidth: 720, margin: '0 auto', padding: '32px 24px 56px' }}>
       <div style={{ background: 'var(--card)', border: '1px solid var(--line2)', borderRadius: 20, boxShadow: 'var(--shadowLg)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '16px 20px', borderBottom: '1px solid var(--line2)', background: 'var(--panel)' }}>
           <span style={{ position: 'relative', width: 44, height: 44, borderRadius: 999, background: 'linear-gradient(135deg,var(--btnA),var(--btnB))', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>

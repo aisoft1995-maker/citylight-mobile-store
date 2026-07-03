@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { useAuth } from '../app/authStore'
+import { USE_MOCK } from '../app/env'
 import { useStore, useT } from '../app/store'
 import { Icon } from '../components/Icon'
 
@@ -5,6 +8,8 @@ const GRAD = 'linear-gradient(135deg,var(--btnA),var(--btnB))'
 const labelBox = { display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, fontWeight: 600, color: 'var(--muted)' } as const
 const fieldWrap = { display: 'flex', alignItems: 'center', gap: 10, background: 'var(--field)', border: '1px solid var(--line)', borderRadius: 12, padding: '0 14px' } as const
 const input = { flex: 1, background: 'transparent', border: 'none', outline: 'none', padding: '13px 0', font: 'inherit', fontSize: 14, color: 'var(--text)' } as const
+const errText = { margin: '4px 0 0', fontSize: 12, color: 'var(--err)', fontWeight: 600 } as const
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function Login() {
   const t = useT()
@@ -14,12 +19,30 @@ export function Login() {
   const doLogin = useStore((s) => s.doLogin)
   const go = useStore((s) => s.go)
   const toastKey = useStore((s) => s.toastKey)
+  const login = useAuth((s) => s.login)
+  const status = useAuth((s) => s.status)
+  const authError = useAuth((s) => s.error)
+
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [fieldErr, setFieldErr] = useState<{ email?: string; password?: string }>({})
   const arrowF = lang === 'ar' ? 'arrow_back' : 'arrow_forward'
   const pwType = showPw ? 'text' : 'password'
   const pwIcon = showPw ? 'visibility_off' : 'visibility'
+  const loading = status === 'loading'
+
+  async function handleSubmit() {
+    if (USE_MOCK) return doLogin()
+    const errs: { email?: string; password?: string } = {}
+    if (!emailRe.test(email)) errs.email = t.errEmail
+    if (!password) errs.password = t.errRequired
+    setFieldErr(errs)
+    if (Object.keys(errs).length) return
+    if (await login(email, password)) go('settings')
+  }
 
   return (
-    <section style={{ animation: 'clFade .35s ease', padding: '56px 24px 72px', display: 'flex', justifyContent: 'center' }}>
+    <section style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', padding: '56px 24px 72px', display: 'flex', justifyContent: 'center' }}>
       <div style={{ width: '100%', maxWidth: 460, background: 'var(--card)', border: '1px solid var(--line2)', borderRadius: 20, boxShadow: 'var(--shadowLg)', padding: 40, display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div style={{ textAlign: 'center' }}>
           <h1 style={{ margin: 0, fontSize: 30, fontWeight: 800 }}>{t.welcomeBack}</h1>
@@ -28,19 +51,22 @@ export function Login() {
         <label style={labelBox}>{t.emailOrPhone}
           <div className="fieldFocus" style={fieldWrap}>
             <Icon name="mail" size={19} color="var(--faint)" />
-            <input placeholder={t.enterEmail} style={input} />
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.enterEmail} style={{ ...input, direction: 'ltr', textAlign: 'start' }} />
           </div>
+          <div aria-live="polite">{fieldErr.email && <p style={errText}>{fieldErr.email}</p>}</div>
         </label>
         <label style={labelBox}>
           <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>{t.password}<button type="button" className="linkU" onClick={() => toastKey('resetSent')} style={{ color: 'var(--pri)', fontSize: 13, fontWeight: 700, cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit', textAlign: 'start' }}>{t.forgot}</button></span>
           <div className="fieldFocus" style={fieldWrap}>
             <Icon name="lock" size={19} color="var(--faint)" />
-            <input type={pwType} placeholder={t.enterPassword} style={input} />
+            <input type={pwType} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t.enterPassword} style={input} />
             <button onClick={togglePw} aria-label={showPw ? t.hidePassword : t.showPassword} aria-pressed={showPw} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--faint)', display: 'flex', padding: 4, minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Icon name={pwIcon} size={19} /></button>
           </div>
+          <div aria-live="polite">{fieldErr.password && <p style={errText}>{fieldErr.password}</p>}</div>
         </label>
-        <button className="btnLift" onClick={doLogin} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 16, fontWeight: 700, cursor: 'pointer', boxShadow: 'var(--shadowLg)' }}>
-          {t.logIn}<Icon name={arrowF} size={19} />
+        <div aria-live="polite">{!USE_MOCK && authError && <p style={{ ...errText, margin: 0 }}>{authError}</p>}</div>
+        <button className="btnLift" onClick={handleSubmit} disabled={loading} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 16, fontWeight: 700, cursor: loading ? 'default' : 'pointer', opacity: loading ? 0.7 : 1, boxShadow: 'var(--shadowLg)' }}>
+          {loading ? t.loadingLbl : t.logIn}{!loading && <Icon name={arrowF} size={19} />}
         </button>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--faint)', fontSize: 13 }}><span style={{ flex: 1, height: 1, background: 'var(--line2)' }} />{t.orContinue}<span style={{ flex: 1, height: 1, background: 'var(--line2)' }} /></div>
         <button className="ssoBtn" onClick={doLogin} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 12, padding: 13, font: 'inherit', fontSize: 14, fontWeight: 700, color: 'var(--text)', cursor: 'pointer' }}>

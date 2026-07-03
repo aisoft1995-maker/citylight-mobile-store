@@ -49,7 +49,7 @@ export function Home() {
   } as const
 
   return (
-    <section style={{ animation: 'clFade .35s ease', maxWidth: 1440, margin: '0 auto', padding: '20px 24px 72px', display: 'flex', flexDirection: 'column', gap: 72 }}>
+    <section style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', maxWidth: 1440, margin: '0 auto', padding: '20px 24px 72px', display: 'flex', flexDirection: 'column', gap: 72 }}>
       {/* Hero — ink panel, the CityLight signature: night city, one warm light */}
       <div
         className="rise"
@@ -77,6 +77,7 @@ export function Home() {
               {slides.map((s, i) => (
                 <button
                   key={i}
+                  className="pressable"
                   onClick={() => setSlide(i)}
                   aria-label={s.title}
                   aria-current={i === slide}

@@ -20,7 +20,7 @@ export function OrderDetail() {
   const actionBtn = { flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, padding: 14, font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', minWidth: 200 } as const
 
   return (
-    <section style={{ animation: 'clFade .35s ease', maxWidth: 760, margin: '0 auto', padding: '32px 24px 56px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <section style={{ animation: 'clFade .3s cubic-bezier(0.16,1,0.3,1)', maxWidth: 760, margin: '0 auto', padding: '32px 24px 56px', display: 'flex', flexDirection: 'column', gap: 18 }}>
       <button className="linkU" onClick={() => go('orders')} style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', color: 'var(--pri)', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', width: 'fit-content', padding: 0 }}>
         <Icon name={chevBack} size={18} />{t.myOrders}
       </button>

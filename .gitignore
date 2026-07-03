@@ -12,3 +12,9 @@ dist-ssr
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+# backend (server/)
+server/.env
+server/prisma/dev.db*
+server/prisma/test.db*
+server/dist
+server/node_modules
