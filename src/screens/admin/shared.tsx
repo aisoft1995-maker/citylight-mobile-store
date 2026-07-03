@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- shared admin module: style constants + hooks + components by design */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { useStore, useT } from '../../app/store'

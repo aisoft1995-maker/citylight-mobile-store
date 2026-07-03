@@ -31,6 +31,7 @@ export default async function repairRoutes(app: FastifyInstance): Promise<void> 
     const { ticket } = z.object({ ticket: z.string() }).parse(req.params)
     const request = await prisma.repairRequest.findUnique({ where: { ticket } })
     if (!request) throw new ApiError(404, 'Repair request not found')
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- destructure-to-omit userId
     const { userId: _userId, ...rest } = request
     return rest
   })
