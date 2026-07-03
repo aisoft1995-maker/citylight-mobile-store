@@ -35,7 +35,7 @@ export function Cart() {
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
                     <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>{d.name}</h3>
-                    <button className="trashBtn" onClick={() => removeItem(c.id)} title={t.remove} style={{ background: 'none', border: 'none', color: 'var(--faint)', cursor: 'pointer', display: 'flex', padding: 2 }}><Icon name="delete" size={20} /></button>
+                    <button className="trashBtn" onClick={() => removeItem(c.id)} title={t.remove} aria-label={t.remove} style={{ background: 'none', border: 'none', color: 'var(--faint)', cursor: 'pointer', display: 'flex', padding: 2, minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Icon name="delete" size={20} /></button>
                   </div>
                   <p style={{ margin: 0, fontSize: 13, color: 'var(--faint)' }}>{d.sub}</p>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto' }}>
@@ -70,7 +70,7 @@ export function Cart() {
                 <button className="applyBtn" onClick={() => toastKey('applied')} style={{ background: 'var(--panel2)', border: 'none', borderRadius: 10, padding: '11px 18px', font: 'inherit', fontSize: 14, fontWeight: 700, color: 'var(--text)', cursor: 'pointer' }}>{t.apply}</button>
               </div>
             </div>
-            <button className="btnLift" onClick={goCheckout} style={{ marginTop: 6, background: 'linear-gradient(135deg,var(--btnA),var(--btnB))', color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 15, fontWeight: 700, cursor: 'pointer', boxShadow: '0 10px 26px rgba(30,58,138,0.22)' }}>{t.checkoutBtn}</button>
+            <button className="btnLift" onClick={goCheckout} style={{ marginTop: 6, background: 'linear-gradient(135deg,var(--btnA),var(--btnB))', color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 15, fontWeight: 700, cursor: 'pointer', boxShadow: 'var(--shadowLg)' }}>{t.checkoutBtn}</button>
             <div style={{ textAlign: 'center', borderTop: '1px solid var(--line2)', paddingTop: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
               <span style={{ fontSize: 12, color: 'var(--faint)' }}>{t.securePayments}</span>
               <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>

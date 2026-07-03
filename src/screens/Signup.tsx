@@ -46,7 +46,7 @@ export function Signup() {
           <div className="fieldFocus" style={fieldWrap}>
             <Icon name="lock" size={19} color="var(--faint)" />
             <input type={pwType} placeholder={t.enterPassword} style={input} />
-            <button onClick={togglePw} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--faint)', display: 'flex', padding: 4 }}><Icon name={pwIcon} size={19} /></button>
+            <button onClick={togglePw} aria-label={showPw ? t.hidePassword : t.showPassword} aria-pressed={showPw} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--faint)', display: 'flex', padding: 4, minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Icon name={pwIcon} size={19} /></button>
           </div>
         </label>
         <label style={labelBox}>{t.confirmPassword}
@@ -55,10 +55,10 @@ export function Signup() {
             <input type="password" placeholder={t.enterPassword} style={input} />
           </div>
         </label>
-        <button className="btnLift" onClick={doSignup} style={{ marginTop: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 16, fontWeight: 700, cursor: 'pointer', boxShadow: '0 10px 26px rgba(30,58,138,0.22)' }}>
+        <button className="btnLift" onClick={doSignup} style={{ marginTop: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 16, fontWeight: 700, cursor: 'pointer', boxShadow: 'var(--shadowLg)' }}>
           {t.createBtn}<Icon name={arrowF} size={19} />
         </button>
-        <p style={{ margin: 0, textAlign: 'center', fontSize: 14, color: 'var(--muted)' }}>{t.alreadyHave} <a className="linkU" onClick={() => go('login')} style={{ color: 'var(--pri)', fontWeight: 700, cursor: 'pointer' }}>{t.signInLink}</a></p>
+        <p style={{ margin: 0, textAlign: 'center', fontSize: 14, color: 'var(--muted)' }}>{t.alreadyHave} <button type="button" className="linkU" onClick={() => go('login')} style={{ color: 'var(--pri)', fontWeight: 700, cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit' }}>{t.signInLink}</button></p>
       </div>
     </section>
   )

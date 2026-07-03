@@ -36,7 +36,7 @@ export function Checkout() {
     return {
       n: done ? '✓' : String(stepN), label, flex: i < 2 ? 1 : 0,
       bg: done || active ? GRAD : 'var(--panel2)', fg: done || active ? '#fff' : 'var(--muted)',
-      glow: active ? '0 6px 16px rgba(30,58,138,0.35)' : 'none',
+      glow: active ? 'var(--shadow)' : 'none',
       labelColor: active ? 'var(--pri)' : done ? 'var(--text)' : 'var(--faint)',
       hasBar: i < 2, barColor: ckStep > stepN ? 'var(--btnB)' : 'var(--line)',
       jump: () => setCkStep(stepN),
@@ -45,8 +45,8 @@ export function Checkout() {
 
   const payDefs: { id: PayMethod; title: string; sub: string; subBg: string; subColor: string }[] = [
     { id: 'card', title: t.payCard, sub: t.payCardSub, subBg: 'var(--panel2)', subColor: 'var(--muted)' },
-    { id: 'tabby', title: t.payTabby, sub: t.inst4, subBg: '#d3f3e4', subColor: '#0d6b45' },
-    { id: 'tamara', title: t.payTamara, sub: t.inst4, subBg: '#fde8cf', subColor: '#8a4b04' },
+    { id: 'tabby', title: t.payTabby, sub: t.inst4, subBg: 'var(--okSoft)', subColor: 'var(--ok)' },
+    { id: 'tamara', title: t.payTamara, sub: t.inst4, subBg: 'var(--warnSoft)', subColor: 'var(--warnText)' },
     { id: 'cod', title: t.payCod, sub: t.payCodSub, subBg: 'var(--panel2)', subColor: 'var(--muted)' },
   ]
   const payTitleSel = (payDefs.find((p) => p.id === pay) || payDefs[0]).title
@@ -67,7 +67,7 @@ export function Checkout() {
             {ckSteps.map((cs, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, flex: cs.flex }}>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-                  <div onClick={cs.jump} style={{ cursor: 'pointer', width: 38, height: 38, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, background: cs.bg, color: cs.fg, boxShadow: cs.glow }}>{cs.n}</div>
+                  <div onClick={cs.jump} role="button" tabIndex={0} aria-label={cs.label} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cs.jump() } }} style={{ cursor: 'pointer', width: 38, height: 38, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, background: cs.bg, color: cs.fg, boxShadow: cs.glow }}>{cs.n}</div>
                   <span style={{ fontSize: 12, fontWeight: 600, color: cs.labelColor, whiteSpace: 'nowrap' }}>{cs.label}</span>
                 </div>
                 {cs.hasBar && <div style={{ flex: 1, height: 2, background: cs.barColor, marginBottom: 20 }} />}
@@ -78,8 +78,8 @@ export function Checkout() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
               {/* Step 1 — Delivery */}
               <div style={cardBox(ckStep === 1 ? '1' : '0.65')}>
-                <h2 onClick={() => setCkStep(1)} style={{ cursor: 'pointer', margin: '0 0 18px', fontSize: 19, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="location_on" size={21} fill color="var(--pri)" />1. {t.deliveryAddress}</h2>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+                <h2 onClick={() => setCkStep(1)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setCkStep(1) } }} style={{ cursor: 'pointer', margin: '0 0 18px', fontSize: 19, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="location_on" size={21} fill color="var(--pri)" />1. {t.deliveryAddress}</h2>
+                <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
                   <label style={{ ...labelBox, gridColumn: '1/-1' }}>{t.fullName}<input className="inputFocus" defaultValue={t.demoName} style={field} /></label>
                   <label style={labelBox}>{t.phoneNumber}<div style={{ display: 'flex', gap: 8 }}><span style={{ background: 'var(--panel2)', border: '1px solid var(--line)', borderRadius: 12, padding: '12px 12px', fontSize: 14, color: 'var(--muted)' }}>+971</span><input className="inputFocus" defaultValue="50 123 4567" style={{ ...field, flex: 1, minWidth: 0 }} /></div></label>
                   <label style={labelBox}>{t.emirate}<select className="inputFocus" style={{ ...field, cursor: 'pointer' }}><option>{t.dubai}</option><option>{t.abudhabi}</option><option>{t.sharjah}</option></select></label>
@@ -92,8 +92,8 @@ export function Checkout() {
               </div>
               {/* Step 2 — Payment */}
               <div style={cardBox(ckStep === 2 ? '1' : '0.65')}>
-                <h2 onClick={() => setCkStep(2)} style={{ cursor: 'pointer', margin: '0 0 18px', fontSize: 19, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="credit_card" size={21} color="var(--pri)" />2. {t.paymentMethod}</h2>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                <h2 onClick={() => setCkStep(2)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setCkStep(2) } }} style={{ cursor: 'pointer', margin: '0 0 18px', fontSize: 19, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="credit_card" size={21} color="var(--pri)" />2. {t.paymentMethod}</h2>
+                <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                   {payDefs.map((p) => {
                     const on = pay === p.id
                     return (
@@ -101,14 +101,14 @@ export function Checkout() {
                         <span style={{ width: 18, height: 18, borderRadius: 999, border: `2px solid ${on ? 'var(--pri)' : 'var(--line)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 2, flexShrink: 0 }}><span style={{ width: 8, height: 8, borderRadius: 999, background: on ? 'var(--pri)' : 'transparent' }} /></span>
                         <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                           <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>{p.title}</span>
-                          <span style={{ fontSize: 11, fontWeight: 700, color: p.subColor, background: p.subBg, padding: '2px 8px', borderRadius: 5, width: 'fit-content' }}>{p.sub}</span>
+                          <span style={{ fontSize: 11, fontWeight: 700, color: p.subColor, background: p.subBg, padding: '2px 8px', borderRadius: 6, width: 'fit-content' }}>{p.sub}</span>
                         </span>
                       </button>
                     )
                   })}
                 </div>
                 {pay === 'card' && (
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 18 }}>
+                  <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 18 }}>
                     <label style={{ ...labelBox, gridColumn: '1/-1' }}>{t.cardNumber}<input className="inputFocus" placeholder="0000 0000 0000 0000" style={{ ...field, direction: 'ltr', textAlign: 'start' }} /></label>
                     <label style={labelBox}>{t.expiry}<input className="inputFocus" placeholder="MM/YY" style={{ ...field, direction: 'ltr', textAlign: 'start' }} /></label>
                     <label style={labelBox}>CVV<input className="inputFocus" placeholder="123" style={{ ...field, direction: 'ltr', textAlign: 'start' }} /></label>
@@ -120,7 +120,7 @@ export function Checkout() {
               </div>
               {/* Step 3 — Review */}
               <div style={cardBox(ckStep === 3 ? '1' : '0.6')}>
-                <h2 onClick={() => setCkStep(3)} style={{ cursor: 'pointer', margin: 0, fontSize: 19, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="shopping_cart_checkout" size={21} color="var(--pri)" />3. {t.reviewOrder}</h2>
+                <h2 onClick={() => setCkStep(3)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setCkStep(3) } }} style={{ cursor: 'pointer', margin: 0, fontSize: 19, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="shopping_cart_checkout" size={21} color="var(--pri)" />3. {t.reviewOrder}</h2>
                 {ckStep === 3 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 18 }}>
                     <div style={{ display: 'flex', gap: 10, alignItems: 'center', background: 'var(--panel)', borderRadius: 12, padding: '12px 14px' }}><Icon name="location_on" size={19} color="var(--pri)" /><p style={{ margin: 0, fontSize: 14 }}>{t.deliverTo}: <strong>{t.demoName}</strong> — {t.demoArea}، {t.demoStreet}</p></div>
@@ -148,7 +148,7 @@ export function Checkout() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}><span style={{ color: 'var(--muted)' }}>{vatLabel}</span><span style={{ fontWeight: 600 }}>{money(vat, true)}</span></div>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderTop: '1px solid var(--line2)', paddingTop: 12 }}><span style={{ fontSize: 16, fontWeight: 800 }}>{t.total}</span><span style={{ fontSize: 24, fontWeight: 800, color: 'var(--pri)' }}>{money(total, true)}</span></div>
-                <button className="btnLift" onClick={completePurchase} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 15, fontWeight: 700, cursor: 'pointer', boxShadow: '0 10px 26px rgba(30,58,138,0.22)' }}><Icon name="lock" size={19} />{t.completePurchase}</button>
+                <button className="btnLift" onClick={completePurchase} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 15, fontWeight: 700, cursor: 'pointer', boxShadow: 'var(--shadowLg)' }}><Icon name="lock" size={19} />{t.completePurchase}</button>
                 <p style={{ margin: 0, textAlign: 'center', fontSize: 12, color: 'var(--faint)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}><Icon name="verified_user" size={15} />{t.ssl}</p>
               </div>
               <div style={{ background: 'var(--card)', border: '1px solid var(--line2)', borderRadius: 16, padding: 16, boxShadow: 'var(--shadow)', display: 'flex', gap: 8 }}>

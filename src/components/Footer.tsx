@@ -5,8 +5,8 @@ export function Footer() {
   const t = useT()
   const go = useStore((s) => s.go)
 
-  const link = { fontSize: 14, color: 'var(--muted)', cursor: 'pointer', textDecoration: 'underline', textDecorationColor: 'transparent' } as const
-  const head = { margin: '0 0 4px', fontSize: 13, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase' } as const
+  const link = { fontSize: 14, color: 'var(--inkMuted)', cursor: 'pointer', textDecoration: 'none', background: 'none', border: 'none', padding: 0, font: 'inherit', textAlign: 'start' } as const
+  const head = { margin: '0 0 4px', fontSize: 13, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--inkText)' } as const
   const col = { display: 'flex', flexDirection: 'column', gap: 10 } as const
 
   // Backend-driven "Locations": null → localized fallback; else comma-separated names. Empty → column hidden.
@@ -15,34 +15,37 @@ export function Footer() {
     : LOCATIONS.split(',').map((x) => x.trim()).filter(Boolean).map((name) => ({ name }))
 
   return (
-    <footer style={{ background: 'var(--panel)', borderTop: '1px solid var(--line2)', marginTop: 'auto' }}>
-      <div data-cl-grid style={{ maxWidth: 1440, margin: '0 auto', padding: '44px 24px 20px', display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 32 }}>
+    <footer style={{ background: 'var(--ink)', marginTop: 'auto' }}>
+      <div data-cl-grid style={{ maxWidth: 1440, margin: '0 auto', padding: '48px 24px 20px', display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 32 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <span style={{ fontSize: 21, fontWeight: 800, color: 'var(--pri)', background: 'linear-gradient(120deg,var(--btnA),var(--btnB) 75%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent', width: 'fit-content' }}>CityLight Mobile</span>
-          <p style={{ margin: 0, fontSize: 14, color: 'var(--muted)', maxWidth: 320 }}>{t.footerTagline}</p>
+          <span dir="ltr" style={{ fontSize: 21, letterSpacing: '-0.3px', width: 'fit-content' }}>
+            <span style={{ fontWeight: 800, color: 'var(--inkText)' }}>CityLight</span>
+            <span style={{ fontWeight: 500, color: 'var(--amber)' }}> Mobile</span>
+          </span>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--inkMuted)', maxWidth: 320, lineHeight: 1.6 }}>{t.footerTagline}</p>
         </div>
         {locations.length > 0 && (
           <div style={col}>
             <h4 style={head}>{t.locations}</h4>
-            {locations.map((loc, i) => <a key={i} className="footLink" style={link}>{loc.name}</a>)}
+            {locations.map((loc, i) => <button type="button" key={i} className="inkLink" style={link}>{loc.name}</button>)}
           </div>
         )}
         <div style={col}>
           <h4 style={head}>{t.support}</h4>
-          <a className="footLink" onClick={() => go('contact')} style={link}>{t.contactUs}</a>
-          <a className="footLink" onClick={() => go('repair')} style={link}>{t.trackRepair}</a>
-          <a className="footLink" onClick={() => go('track')} style={link}>{t.trackOrder}</a>
-          <a className="footLink" onClick={() => go('faq')} style={link}>{t.faqShort}</a>
+          <button type="button" className="inkLink" onClick={() => go('contact')} style={link}>{t.contactUs}</button>
+          <button type="button" className="inkLink" onClick={() => go('repair')} style={link}>{t.trackRepair}</button>
+          <button type="button" className="inkLink" onClick={() => go('track')} style={link}>{t.trackOrder}</button>
+          <button type="button" className="inkLink" onClick={() => go('faq')} style={link}>{t.faqShort}</button>
         </div>
         <div style={col}>
           <h4 style={head}>{t.legal}</h4>
-          <a className="footLink" style={link}>{t.privacy}</a>
-          <a className="footLink" style={link}>{t.terms}</a>
-          <a className="footLink" onClick={() => go('policy')} style={link}>{t.policyTitle}</a>
+          <button type="button" className="inkLink" style={link}>{t.privacy}</button>
+          <button type="button" className="inkLink" style={link}>{t.terms}</button>
+          <button type="button" className="inkLink" onClick={() => go('policy')} style={link}>{t.policyTitle}</button>
         </div>
       </div>
-      <div style={{ maxWidth: 1440, margin: '0 auto', padding: '16px 24px', borderTop: '1px solid var(--line2)', textAlign: 'center' }}>
-        <p style={{ margin: 0, fontSize: 13, color: 'var(--faint)' }}>{t.rights}</p>
+      <div style={{ maxWidth: 1440, margin: '0 auto', padding: '16px 24px', borderTop: '1px solid var(--inkLine)', textAlign: 'center' }}>
+        <p style={{ margin: 0, fontSize: 13, color: 'var(--inkMuted)' }}>{t.rights}</p>
       </div>
     </footer>
   )

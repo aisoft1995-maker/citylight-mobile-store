@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { catalog } from '../app/catalog'
 import { useFmt, useStore, useT } from '../app/store'
 import type { Product, ProductType } from '../app/types'
@@ -29,8 +30,21 @@ export function Browse() {
   const closeFilters = useStore((s) => s.closeFilters)
   const ar = lang === 'ar'
   const chev = ar ? 'chevron_left' : 'chevron_right'
-  const chevBack = ar ? 'chevron_right' : 'chevron_left'
   const drawerAnim = ar ? 'clSlideR' : 'clSlideL'
+  const closeBtnRef = useRef<HTMLButtonElement>(null)
+  const restoreRef = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    if (!filterOpen) return
+    restoreRef.current = document.activeElement as HTMLElement | null
+    closeBtnRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeFilters() }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      restoreRef.current?.focus()
+    }
+  }, [filterOpen, closeFilters])
 
   const fdefs: { title: string; opts: [string, string][] }[] = [
     { title: t.category, opts: [['smartphones', t.smartphones], ['foldables', t.foldables], ['gaming', t.gamingPhones]] },
@@ -53,12 +67,10 @@ export function Browse() {
   const curZero = ar ? '0 د.إ' : 'AED 0'
   const curTenK = ar ? '+10,000 د.إ' : 'AED 10,000+'
 
-  const pageBtn = { width: 40, height: 40, borderRadius: 999, border: '1px solid var(--line)', background: 'none', color: 'var(--muted)', font: 'inherit', cursor: 'pointer' } as const
-
   return (
     <section style={{ animation: 'clFade .35s ease', maxWidth: 1440, margin: '0 auto', padding: '28px 24px 56px' }}>
       <nav style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, color: 'var(--muted)', marginBottom: 22 }}>
-        <a className="navLink" onClick={() => go('home')} style={{ cursor: 'pointer' }}>{t.home}</a>
+        <button type="button" className="navLink" onClick={() => go('home')} style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit', color: 'inherit' }}>{t.home}</button>
         <Icon name={chev} size={16} />
         <span style={{ color: 'var(--pri)', fontWeight: 700 }}>{browseCrumb}</span>
       </nav>
@@ -67,10 +79,10 @@ export function Browse() {
       {filterOpen && (
         <>
           <div onClick={closeFilters} style={{ position: 'fixed', inset: 0, background: 'rgba(8,12,20,0.45)', zIndex: 98, backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)' }} />
-          <aside style={{ position: 'fixed', top: 0, bottom: 0, insetInlineStart: 0, width: 330, maxWidth: '88vw', background: 'var(--card)', zIndex: 99, boxShadow: 'var(--shadowLg)', display: 'flex', flexDirection: 'column', animation: `${drawerAnim} .28s ease` }}>
+          <aside role="dialog" aria-modal="true" aria-label={t.filters} style={{ position: 'fixed', top: 0, bottom: 0, insetInlineStart: 0, width: 330, maxWidth: '88vw', background: 'var(--card)', zIndex: 99, boxShadow: 'var(--shadowLg)', display: 'flex', flexDirection: 'column', animation: `${drawerAnim} .28s ease` }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 20px', borderBottom: '1px solid var(--line2)' }}>
               <h2 style={{ margin: 0, fontSize: 19, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="tune" size={20} color="var(--pri)" />{t.filters}</h2>
-              <button className="trashBtn" onClick={closeFilters} style={{ background: 'var(--panel)', border: 'none', borderRadius: 999, padding: 8, cursor: 'pointer', color: 'var(--muted)', display: 'flex' }}><Icon name="close" size={19} /></button>
+              <button ref={closeBtnRef} className="trashBtn" onClick={closeFilters} aria-label={t.closeLbl} style={{ background: 'var(--panel)', border: 'none', borderRadius: 999, padding: 8, cursor: 'pointer', color: 'var(--muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 44, minHeight: 44 }}><Icon name="close" size={19} /></button>
             </div>
             <div style={{ flex: 1, overflowY: 'auto', padding: 20, display: 'flex', flexDirection: 'column', gap: 26 }}>
               {fdefs.map((fg) => (
@@ -123,22 +135,13 @@ export function Browse() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 20 }}>
             {chips.map(([id, label]) => (
               <span key={id} style={{ background: 'var(--tint)', color: 'var(--pri)', padding: '7px 14px', borderRadius: 999, fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>{label}
-                <span onClick={() => toggleFilter(id)} className="msym" style={{ fontSize: 15, cursor: 'pointer' }}>close</span>
+                <button type="button" onClick={() => toggleFilter(id)} aria-label={`${t.remove} ${label}`} className="msym" style={{ fontSize: 15, cursor: 'pointer', background: 'none', border: 'none', padding: 0, color: 'inherit', lineHeight: 1, display: 'flex' }}>close</button>
               </span>
             ))}
           </div>
         )}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 22 }}>
           {prods.map((p) => <ProductCard key={p.id} p={p} />)}
-        </div>
-        <div style={{ marginTop: 44, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 8 }}>
-          <button className="hoverTint" style={{ width: 40, height: 40, borderRadius: 999, border: '1px solid var(--line)', background: 'none', color: 'var(--pri)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name={chevBack} size={20} /></button>
-          <button style={{ width: 40, height: 40, borderRadius: 999, border: 'none', background: 'var(--btnA)', color: '#fff', font: 'inherit', fontWeight: 700, cursor: 'pointer' }}>1</button>
-          <button className="hoverTint" style={pageBtn}>2</button>
-          <button className="hoverTint" style={pageBtn}>3</button>
-          <span style={{ color: 'var(--faint)' }}>…</span>
-          <button className="hoverTint" style={pageBtn}>12</button>
-          <button className="hoverTint" style={{ width: 40, height: 40, borderRadius: 999, border: '1px solid var(--line)', background: 'none', color: 'var(--pri)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name={chev} size={20} /></button>
         </div>
       </div>
     </section>

@@ -35,7 +35,7 @@ export function Contact() {
       <div data-cl-grid style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 360px', gap: 24, alignItems: 'start' }}>
         <div style={{ background: 'var(--card)', border: '1px solid var(--line2)', borderRadius: 18, boxShadow: 'var(--shadow)', padding: 28, display: 'flex', flexDirection: 'column', gap: 16 }}>
           <h2 style={{ margin: 0, fontSize: 19, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="edit_note" size={21} color="var(--pri)" />{t.sendMessage}</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+          <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
             <label style={labelBox}>{t.yourName}<input className="inputFocus" placeholder={t.demoName} style={field} /></label>
             <label style={labelBox}>{t.emailAddress}<input className="inputFocus" placeholder="name@example.ae" style={{ ...field, direction: 'ltr', textAlign: 'start' }} /></label>
           </div>
@@ -44,7 +44,7 @@ export function Contact() {
           </label>
           <label style={labelBox}>{t.message}<textarea className="inputFocus" rows={5} placeholder={t.messagePh} style={{ ...field, resize: 'vertical' }} /></label>
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <button className="btnLift" onClick={() => toastKey('sentMsg')} style={{ display: 'flex', alignItems: 'center', gap: 8, background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: '13px 26px', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: '0 10px 26px rgba(30,58,138,0.22)' }}><Icon name="send" size={18} />{t.send}</button>
+            <button className="btnLift" onClick={() => toastKey('sentMsg')} style={{ display: 'flex', alignItems: 'center', gap: 8, background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: '13px 26px', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: 'var(--shadowLg)' }}><Icon name="send" size={18} />{t.send}</button>
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>

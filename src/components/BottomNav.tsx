@@ -22,7 +22,7 @@ export function BottomNav() {
   ]
 
   return (
-    <nav data-cl-bottomnav style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 95, justifyContent: 'space-around', alignItems: 'center', padding: '8px 8px 10px', background: 'var(--header)', backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)', borderTop: '1px solid var(--line2)', boxShadow: '0 -10px 30px rgba(30,58,138,0.08)' }}>
+    <nav data-cl-bottomnav style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 95, justifyContent: 'space-around', alignItems: 'center', padding: '8px 8px 10px', background: 'var(--header)', backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)', borderTop: '1px solid var(--line2)', boxShadow: '0 -10px 30px rgba(0,0,0,0.10)' /* top-facing shadow: shadow tokens are bottom-facing */ }}>
       {items.map((bn) => {
         const active = bnActive === bn.id
         return (

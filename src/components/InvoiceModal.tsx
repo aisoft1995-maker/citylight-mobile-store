@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { VAT_RATE } from '../app/config'
 import { useOrderDetail } from '../app/orders'
 import { useStore, useT } from '../app/store'
@@ -11,16 +12,31 @@ export function InvoiceModal() {
   const closeInvoice = useStore((s) => s.closeInvoice)
   const { od, odItems, numRaw, subF, vatF, totalF } = useOrderDetail()
   const vatLabel = lang === 'ar' ? `الضريبة (${VAT_RATE}%)` : `VAT (${VAT_RATE}%)`
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const restoreRef = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    if (!invoiceOpen) return
+    restoreRef.current = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeInvoice() }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      restoreRef.current?.focus()
+    }
+  }, [invoiceOpen, closeInvoice])
 
   if (!invoiceOpen) return null
   const cols = '1fr 50px 110px 110px'
 
   return (
     <div data-cl-invoice-wrap onClick={closeInvoice} style={{ position: 'fixed', inset: 0, background: 'rgba(8,12,20,0.55)', zIndex: 120, overflowY: 'auto', padding: '30px 16px', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)' }}>
-      <div data-cl-invoice onClick={(e) => e.stopPropagation()} style={{ maxWidth: 640, margin: '0 auto', background: '#ffffff', color: '#1a1c1c', borderRadius: 16, boxShadow: '0 24px 60px rgba(0,0,0,0.35)', overflow: 'hidden' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 14, padding: '26px 30px', borderBottom: '2px solid #0058be' }}>
+      {/* invoice = print document: intentionally fixed light palette */}
+      <div data-cl-invoice role="dialog" aria-modal="true" aria-label={t.taxInvoice} onClick={(e) => e.stopPropagation()} style={{ maxWidth: 640, margin: '0 auto', background: '#ffffff', color: '#1a1c1c', borderRadius: 16, boxShadow: '0 24px 60px rgba(0,0,0,0.35)', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 14, padding: '26px 30px', borderBottom: '2px solid #0a48c4' }}>
           <div>
-            <p style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#0058be' }}>CityLight Mobile</p>
+            <p style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#0a48c4' }}>CityLight Mobile</p>
             <p style={{ margin: '2px 0 0', fontSize: 12, color: '#6a7183' }}>{t.invoiceTagline}</p>
           </div>
           <div style={{ textAlign: 'end' }}>
@@ -58,13 +74,13 @@ export function InvoiceModal() {
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}><span style={{ color: '#6a7183' }}>{t.subtotal}</span><span>{subF}</span></div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}><span style={{ color: '#6a7183' }}>{t.shipping}</span><span style={{ color: '#2e7d32', fontWeight: 700 }}>{t.free}</span></div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}><span style={{ color: '#6a7183' }}>{vatLabel}</span><span>{vatF}</span></div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 16, fontWeight: 800, borderTop: '2px solid #0058be', paddingTop: 8, color: '#0058be' }}><span>{t.total}</span><span>{totalF}</span></div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 16, fontWeight: 800, borderTop: '2px solid #0a48c4', paddingTop: 8, color: '#0a48c4' }}><span>{t.total}</span><span>{totalF}</span></div>
           </div>
         </div>
         <p style={{ margin: 0, padding: '0 30px 20px', fontSize: 11, color: '#9aa1b2', textAlign: 'center' }}>{t.invoiceNote}</p>
         <div data-cl-hide-print style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', padding: '14px 30px', background: '#f5f8fd', borderTop: '1px solid #e8ebf2' }}>
-          <button onClick={closeInvoice} style={{ background: 'none', border: '1.5px solid #c9cfdd', color: '#4a5060', borderRadius: 10, padding: '10px 20px', font: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>{t.closeLbl}</button>
-          <button onClick={() => window.print()} style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#0058be,#2b79e8)', color: '#fff', border: 'none', borderRadius: 10, padding: '10px 22px', font: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}><Icon name="print" size={17} />{t.printBtn}</button>
+          <button ref={closeRef} onClick={closeInvoice} style={{ background: 'none', border: '1.5px solid #c9cfdd', color: '#4a5060', borderRadius: 10, padding: '10px 20px', font: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>{t.closeLbl}</button>
+          <button onClick={() => window.print()} style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--btnA)', color: '#fff', border: 'none', borderRadius: 10, padding: '10px 22px', font: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}><Icon name="print" size={17} />{t.printBtn}</button>
         </div>
       </div>
     </div>

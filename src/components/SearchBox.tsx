@@ -30,7 +30,7 @@ export function SearchBox() {
           border: '1px solid var(--line)', borderRadius: 999, padding: '10px 18px',
         }}
       >
-        <Icon name="search" size={20} color="var(--faint)" />
+        <Icon name="search" size={20} color="var(--pri)" />
         <input
           placeholder={t.search}
           value={q}
@@ -42,10 +42,12 @@ export function SearchBox() {
         />
       </div>
       {showSuggest && (
-        <div style={{ position: 'absolute', top: 'calc(100% + 8px)', insetInlineStart: 0, insetInlineEnd: 0, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 16, boxShadow: 'var(--shadowLg)', overflow: 'hidden', zIndex: 60 }}>
+        <div role="listbox" aria-label={t.search} style={{ position: 'absolute', top: 'calc(100% + 8px)', insetInlineStart: 0, insetInlineEnd: 0, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 16, boxShadow: 'var(--shadowLg)', overflow: 'hidden', zIndex: 60 }}>
           {suggests.map((p) => (
             <div
               key={p.id}
+              role="option"
+              aria-selected={false}
               className="hoverTint"
               onMouseDown={() => { setSearchFocus(false); openProduct(p.id) }}
               style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', cursor: 'pointer' }}

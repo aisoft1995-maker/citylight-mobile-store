@@ -32,14 +32,14 @@ export function Login() {
           </div>
         </label>
         <label style={labelBox}>
-          <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>{t.password}<a className="linkU" onClick={() => toastKey('resetSent')} style={{ color: 'var(--pri)', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>{t.forgot}</a></span>
+          <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>{t.password}<button type="button" className="linkU" onClick={() => toastKey('resetSent')} style={{ color: 'var(--pri)', fontSize: 13, fontWeight: 700, cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit', textAlign: 'start' }}>{t.forgot}</button></span>
           <div className="fieldFocus" style={fieldWrap}>
             <Icon name="lock" size={19} color="var(--faint)" />
             <input type={pwType} placeholder={t.enterPassword} style={input} />
-            <button onClick={togglePw} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--faint)', display: 'flex', padding: 4 }}><Icon name={pwIcon} size={19} /></button>
+            <button onClick={togglePw} aria-label={showPw ? t.hidePassword : t.showPassword} aria-pressed={showPw} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--faint)', display: 'flex', padding: 4, minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Icon name={pwIcon} size={19} /></button>
           </div>
         </label>
-        <button className="btnLift" onClick={doLogin} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 16, fontWeight: 700, cursor: 'pointer', boxShadow: '0 10px 26px rgba(30,58,138,0.22)' }}>
+        <button className="btnLift" onClick={doLogin} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 16, fontWeight: 700, cursor: 'pointer', boxShadow: 'var(--shadowLg)' }}>
           {t.logIn}<Icon name={arrowF} size={19} />
         </button>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--faint)', fontSize: 13 }}><span style={{ flex: 1, height: 1, background: 'var(--line2)' }} />{t.orContinue}<span style={{ flex: 1, height: 1, background: 'var(--line2)' }} /></div>
@@ -51,7 +51,7 @@ export function Login() {
           <svg width="17" height="17" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" /></svg>
           {t.withApple}
         </button>
-        <p style={{ margin: '4px 0 0', textAlign: 'center', fontSize: 14, color: 'var(--muted)' }}>{t.newHere} <a className="linkU" onClick={() => go('signup')} style={{ color: 'var(--pri)', fontWeight: 700, cursor: 'pointer' }}>{t.createOne}</a></p>
+        <p style={{ margin: '4px 0 0', textAlign: 'center', fontSize: 14, color: 'var(--muted)' }}>{t.newHere} <button type="button" className="linkU" onClick={() => go('signup')} style={{ color: 'var(--pri)', fontWeight: 700, cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit' }}>{t.createOne}</button></p>
       </div>
     </section>
   )

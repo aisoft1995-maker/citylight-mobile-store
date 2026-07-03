@@ -10,7 +10,7 @@ const field = { background: 'var(--field)', border: '1px solid var(--line)', bor
 function Toggle({ on, onClick }: { on: boolean; onClick: () => void }) {
   return (
     <button onClick={onClick} style={{ width: 52, height: 30, borderRadius: 999, border: 'none', cursor: 'pointer', background: on ? 'var(--btnB)' : 'var(--line)', position: 'relative', transition: 'background .25s', flexShrink: 0 }}>
-      <span style={{ position: 'absolute', top: 3, insetInlineStart: on ? 25 : 3, width: 24, height: 24, borderRadius: 999, background: '#fff', boxShadow: '0 2px 6px rgba(0,0,0,0.25)', transition: 'inset-inline-start .25s' }} />
+      <span style={{ position: 'absolute', top: 3, insetInlineStart: on ? 25 : 3, width: 24, height: 24, borderRadius: 999, background: '#fff', boxShadow: 'var(--shadow)', transition: 'inset-inline-start .25s' }} />
     </button>
   )
 }
@@ -75,7 +75,7 @@ export function Settings() {
         {setTab === 'profile' && (
           <div style={card}>
             <h2 style={{ margin: '0 0 22px', fontSize: 21, fontWeight: 800, borderBottom: '1px solid var(--line2)', paddingBottom: 14 }}>{t.personalInfo}</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
+            <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
               <label style={labelBox}>{t.firstName}<input className="inputFocus" defaultValue={t.demoFirst} style={field} /></label>
               <label style={labelBox}>{t.lastName}<input className="inputFocus" defaultValue={t.demoLast} style={field} /></label>
               <label style={labelBox}>{t.emailAddress}<input className="inputFocus" defaultValue="ahmed@example.ae" style={{ ...field, direction: 'ltr', textAlign: 'start' }} /></label>
@@ -89,7 +89,7 @@ export function Settings() {
               </div>
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 22, borderTop: '1px solid var(--line2)', paddingTop: 18 }}>
-              <button className="btnLift" onClick={() => toastKey('savedMsg')} style={{ background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: '13px 26px', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: '0 8px 20px rgba(30,58,138,0.2)' }}>{t.saveChanges}</button>
+              <button className="btnLift" onClick={() => toastKey('savedMsg')} style={{ background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: '13px 26px', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: 'var(--shadow)' }}>{t.saveChanges}</button>
             </div>
           </div>
         )}
@@ -100,7 +100,7 @@ export function Settings() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div style={{ background: 'var(--panel)', border: '1px solid var(--line2)', borderRadius: 14, padding: 18, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
                 <div><p style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>{t.password}</p><p style={{ margin: '2px 0 0', fontSize: 13, color: 'var(--muted)' }}>{t.lastChanged}</p></div>
-                <button className="hoverTint" style={{ background: 'none', border: '1.5px solid var(--pri)', color: 'var(--pri)', borderRadius: 10, padding: '10px 18px', font: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>{t.updatePassword}</button>
+                <button className="hoverTint" onClick={misc} style={{ background: 'none', border: '1.5px solid var(--pri)', color: 'var(--pri)', borderRadius: 10, padding: '10px 18px', font: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>{t.updatePassword}</button>
               </div>
               <div style={{ background: 'var(--skySoft)', border: '1px solid var(--line2)', borderRadius: 14, padding: 18, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
                 <div>
@@ -119,7 +119,7 @@ export function Settings() {
               <h2 style={{ margin: 0, fontSize: 21, fontWeight: 800 }}>{t.savedAddresses}</h2>
               <button className="hoverTint" onClick={misc} style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: '1.5px solid var(--pri)', color: 'var(--pri)', borderRadius: 10, padding: '9px 16px', font: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}><Icon name="add" size={17} />{t.addNew}</button>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+            <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
               {addrCards.map((ad, i) => (
                 <div key={i} style={{ background: 'var(--panel)', border: '1px solid var(--line2)', borderRadius: 14, padding: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -130,8 +130,8 @@ export function Settings() {
                   <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{ad.line1}</p>
                   <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{ad.line2}</p>
                   <div style={{ display: 'flex', gap: 14, marginTop: 4 }}>
-                    <a className="linkU" onClick={misc} style={{ color: 'var(--pri)', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>{t.edit}</a>
-                    <a className="linkU" onClick={misc} style={{ color: 'var(--err)', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>{t.remove}</a>
+                    <button type="button" className="linkU" onClick={misc} style={{ color: 'var(--pri)', fontSize: 13, fontWeight: 700, cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit', textAlign: 'start' }}>{t.edit}</button>
+                    <button type="button" className="linkU" onClick={misc} style={{ color: 'var(--err)', fontSize: 13, fontWeight: 700, cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit', textAlign: 'start' }}>{t.remove}</button>
                   </div>
                 </div>
               ))}
@@ -153,7 +153,7 @@ export function Settings() {
                   <span style={{ fontSize: 13, color: 'var(--muted)' }}>{t.expires} {pc.exp}</span>
                   {pc.isDefault && <span style={{ background: 'var(--chip)', color: 'var(--chipText)', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 6 }}>{t.defaultLbl}</span>}
                   <div style={{ flex: 1 }} />
-                  <a className="linkU" onClick={misc} style={{ color: 'var(--err)', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>{t.remove}</a>
+                  <button type="button" className="linkU" onClick={misc} style={{ color: 'var(--err)', fontSize: 13, fontWeight: 700, cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit', textAlign: 'start' }}>{t.remove}</button>
                 </div>
               ))}
             </div>

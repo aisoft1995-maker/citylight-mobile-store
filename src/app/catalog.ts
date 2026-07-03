@@ -12,7 +12,7 @@ export const catalog: Product[] = [
   { id: 'p7', type: 'phones', brand: 'Nothing', name: 'Nothing Phone (2) 256GB', price: 1999, bnpl: 'Tabby', mo: 249, img: 'pNothing2', revs: 65, sp: ['Snapdragon® 8+ Gen 1', '4,700 mAh', '50MP', '12 GB', '6.7" LTPO OLED', 'Android 14'] },
   { id: 'p8', type: 'phones', brand: 'Sony', name: 'Xperia 1 V Cinematic OLED', price: 3699, bnpl: 'Tamara', mo: 462, img: 'pXperia', revs: 41, sp: ['Snapdragon® 8 Gen 2', '5,000 mAh', '52MP Exmor T', '12 GB', '6.5" 4K OLED 21:9', 'Android 14'] },
   { id: 'p9', type: 'phones', brand: 'Samsung', name: 'Galaxy Z Flip 5 - 256GB', price: 2749, was: 3099, bnpl: 'Tabby', mo: 343, img: 'pZFlip5', revs: 118, sp: ['Snapdragon® 8 Gen 2', '3,700 mAh', '12MP', '8 GB', '6.7" FHD+ AMOLED', 'Android 14'] },
-  { id: 't1', type: 'tablets', brand: 'CityLight', name: 'Nova Pad 11 - 128GB', price: 1899, bnpl: 'Tabby', mo: 237, img: 'map-dubai-mall.png', badge: 'new', revs: 33, sp: ['Snapdragon® 7+ Gen 2', '8,000 mAh', '13MP', '8 GB', '11" 120Hz LCD', 'Android 14'] },
+  { id: 't1', type: 'tablets', brand: 'CityLight', name: 'Nova Pad 11 - 128GB', price: 1899, bnpl: 'Tabby', mo: 237, img: 'novaPhone', badge: 'new', revs: 33, sp: ['Snapdragon® 7+ Gen 2', '8,000 mAh', '13MP', '8 GB', '11" 120Hz LCD', 'Android 14'] },
   { id: 'a1', type: 'audio', brand: 'Apple', name: 'AirPods Max - Space Gray', price: 2099, bnpl: 'Tamara', mo: 262, img: 'cartAirpods', revs: 152 },
   { id: 'a2', type: 'audio', brand: 'Samsung', name: 'Galaxy Buds2 Pro', price: 549, bnpl: 'Tabby', mo: 69, img: 'buds2', revs: 89 },
   { id: 'a3', type: 'audio', brand: 'CityLight', name: 'AuraBuds Pro Wireless', price: 399, was: 499, bnpl: 'Tabby', mo: 50, img: 'auraBuds', badge: 'sale', revs: 57 },

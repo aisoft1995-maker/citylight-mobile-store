@@ -37,14 +37,15 @@ export function TopNav() {
         {navDefs.map((n) => {
           const active = n.key === activeNav
           return (
-            <a
+            <button
               key={n.key}
               className="navLink"
+              aria-current={active ? 'page' : undefined}
               onClick={() => (n.screen === 'browse' ? openBrowse(n.type || 'phones', !!n.offers) : go(n.screen))}
-              style={{ cursor: 'pointer', padding: '7px 12px', borderRadius: 8, fontSize: 14, textDecoration: 'none', color: active ? 'var(--pri)' : 'var(--muted)', fontWeight: active ? 800 : 500, borderBottom: active ? '2px solid var(--pri)' : '2px solid transparent' }}
+              style={{ background: active ? 'var(--tint)' : 'none', border: 'none', font: 'inherit', cursor: 'pointer', padding: '9px 14px', borderRadius: 999, fontSize: 14, color: active ? 'var(--pri)' : 'var(--muted)', fontWeight: active ? 800 : 500 }}
             >
               {n.label}
-            </a>
+            </button>
           )
         })}
       </div>

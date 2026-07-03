@@ -39,7 +39,7 @@ export function Request() {
           <div>
             <h2 style={{ margin: '0 0 4px', fontSize: 19, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 10, color: 'var(--pri)' }}><Icon name="devices" size={21} />{t.deviceDetails}</h2>
             <p style={{ margin: '0 0 14px', fontSize: 13, color: 'var(--muted)' }}>{t.selectDevice}</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 12 }}>
+            <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 12 }}>
               {rrTypes.map(([id, icon, label]) => {
                 const on = rrType === id
                 return (
@@ -76,7 +76,7 @@ export function Request() {
           {/* Service method */}
           <div style={{ borderTop: '1px solid var(--line2)', paddingTop: 22 }}>
             <h2 style={secHead}><Icon name="local_shipping" size={21} />{t.serviceMethod}</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
               {rrMethods.map(([id, icon, title, desc]) => {
                 const on = rrMethod === id
                 return (
@@ -95,14 +95,14 @@ export function Request() {
           {/* Schedule */}
           <div style={{ borderTop: '1px solid var(--line2)', paddingTop: 22 }}>
             <h2 style={secHead}><Icon name="event" size={21} />{t.schedule}</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+            <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
               <label style={labelBox}>{t.preferredDate}<input className="inputFocus" type="date" style={{ ...field, padding: '11px 14px' }} /></label>
               <label style={labelBox}>{t.preferredTime}<select className="inputFocus" style={{ ...field, cursor: 'pointer' }}><option>{t.morning}</option><option>{t.afternoon}</option><option>{t.evening}</option></select></label>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, borderTop: '1px solid var(--line2)', paddingTop: 20, flexWrap: 'wrap' }}>
             <p style={{ margin: 0, fontSize: 12, color: 'var(--faint)', display: 'flex', alignItems: 'center', gap: 6 }}><Icon name="lock" size={15} />{t.secureSubmission}</p>
-            <button className="btnLift" onClick={submitRepair} style={{ background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: '13px 26px', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: '0 10px 26px rgba(30,58,138,0.22)' }}>{t.submitRequest}</button>
+            <button className="btnLift" onClick={submitRepair} style={{ background: GRAD, color: '#fff', border: 'none', borderRadius: 12, padding: '13px 26px', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: 'var(--shadowLg)' }}>{t.submitRequest}</button>
           </div>
         </div>
         {/* Rail */}

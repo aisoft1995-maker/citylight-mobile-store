@@ -55,15 +55,15 @@ export function Product() {
   return (
     <section style={{ animation: 'clFade .35s ease', maxWidth: 1280, margin: '0 auto', padding: '24px 24px 56px' }}>
       <nav style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, color: 'var(--muted)', marginBottom: 20 }}>
-        <a className="navLink" onClick={() => go('home')} style={{ cursor: 'pointer' }}>{t.home}</a>
+        <button type="button" className="navLink" onClick={() => go('home')} style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit', color: 'inherit' }}>{t.home}</button>
         <Icon name={chev} size={16} />
-        <a className="navLink" onClick={() => openBrowse('phones', false)} style={{ cursor: 'pointer' }}>{t.phones}</a>
+        <button type="button" className="navLink" onClick={() => openBrowse('phones', false)} style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, font: 'inherit', color: 'inherit' }}>{t.phones}</button>
         <Icon name={chev} size={16} />
         <span style={{ color: 'var(--text)', fontWeight: 600 }}>{pd.name}</span>
       </nav>
       <div data-cl-grid style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.05fr) minmax(0,1fr)', gap: 40, alignItems: 'start' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ position: 'relative', background: 'radial-gradient(130% 105% at 50% 0%, #ffffff 0%, var(--mediaBg) 80%)', borderRadius: 18, height: 460, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 32, boxShadow: 'var(--shadow)' }}>
+          <div style={{ position: 'relative', background: 'radial-gradient(130% 105% at 50% 0%, var(--mediaTop) 0%, var(--mediaBg) 80%)', borderRadius: 18, height: 460, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 32, boxShadow: 'var(--shadow)' }}>
             <div aria-label={pd.name} style={{ width: '100%', height: '100%', backgroundImage: `url('${pdMain}')`, backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }} />
             <button style={{ position: 'absolute', top: 16, insetInlineEnd: 16, background: 'var(--inkCard)', color: '#fff', border: 'none', borderRadius: 999, padding: 10, cursor: 'pointer', display: 'flex' }}><Icon name="favorite" size={19} /></button>
           </div>
@@ -87,10 +87,10 @@ export function Product() {
             <span style={{ fontSize: 13, color: 'var(--muted)' }}>({pd.revs || 120} {t.reviews})</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
-            <span style={{ fontSize: 32, fontWeight: 800, color: 'var(--pri)' }}>{money(pd.price, true)}</span>
+            <span style={{ fontSize: 32, fontWeight: 800, color: 'var(--text)', letterSpacing: '-0.01em' }}>{money(pd.price, true)}</span>
             {hasWas && <span style={{ fontSize: 17, color: 'var(--faint)', textDecoration: 'line-through' }}>{money(pd.was!, true)}</span>}
           </div>
-          {hasWas && <p style={{ margin: '-6px 0 0', fontSize: 13, fontWeight: 600, color: 'var(--pri)' }}>{pdSave}</p>}
+          {hasWas && <p style={{ margin: '-6px 0 0', fontSize: 13, fontWeight: 700, color: 'var(--warnText)' }}>{pdSave}</p>}
           {SHOW_BNPL && (
             <div style={{ background: 'var(--skySoft)', border: '1px solid var(--line2)', borderRadius: 14, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
               <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{t.payIn4} <strong style={{ color: 'var(--text)' }}>{money(pd.price / 4, true)}</strong></p>
@@ -119,7 +119,7 @@ export function Product() {
             </div>
           )}
           <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 12, marginTop: 6 }}>
-            <button className="btnLift" onClick={addMain} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, background: 'linear-gradient(135deg,var(--btnA),var(--btnB))', color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 15, fontWeight: 700, cursor: 'pointer', boxShadow: '0 10px 26px rgba(30,58,138,0.22)' }}>
+            <button className="btnLift" onClick={addMain} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, background: 'var(--btnA)', color: '#fff', border: 'none', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 15, fontWeight: 700, cursor: 'pointer', boxShadow: 'var(--shadow)' }}>
               <Icon name="shopping_cart" size={20} />{t.addToCart}
             </button>
             <button className="hoverTint" onClick={buyNow} style={{ background: 'var(--card)', color: 'var(--pri)', border: '1.5px solid var(--pri)', borderRadius: 12, padding: 15, font: 'inherit', fontSize: 15, fontWeight: 700, cursor: 'pointer' }}>{t.buyNow}</button>
@@ -139,7 +139,7 @@ export function Product() {
       {hasSpecs && (
         <div style={{ marginTop: 52 }}>
           <h2 style={{ margin: '0 0 18px', fontSize: 22, fontWeight: 800, textAlign: 'center' }}>{t.techSpecs}</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 40px', borderTop: '1px solid var(--line2)' }}>
+          <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 40px', borderTop: '1px solid var(--line2)' }}>
             {pdSpecs.map((sp, i) => (
               <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 16, padding: '13px 4px', borderBottom: '1px solid var(--line2)' }}>
                 <span style={{ fontSize: 13, color: 'var(--muted)' }}>{sp.k}</span>
@@ -155,10 +155,10 @@ export function Product() {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: 18 }}>
           {relDefs.map((r) => (
-            <div key={r.key} className="cardHover" style={{ background: 'var(--card)', border: '1px solid var(--line2)', borderRadius: 16, padding: 14, display: 'flex', flexDirection: 'column', gap: 10, boxShadow: 'var(--shadow)' }}>
+            <div key={r.key} className="cardHover" style={{ background: 'var(--card)', borderRadius: 18, padding: 14, display: 'flex', flexDirection: 'column', gap: 10, boxShadow: 'var(--shadow)' }}>
               <div style={{ background: 'var(--mediaBg)', borderRadius: 12, height: 150, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 14 }}><div style={{ width: '100%', height: '100%', backgroundImage: `url('${im(r.img)}')`, backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }} /></div>
               <p style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>{r.name}</p>
-              <p style={{ margin: '-6px 0 0', fontSize: 15, fontWeight: 800, color: 'var(--pri)' }}>{money(r.price)}</p>
+              <p style={{ margin: '-6px 0 0', fontSize: 15, fontWeight: 800, color: 'var(--text)' }}>{money(r.price)}</p>
               <button className="relBtn" onClick={() => addToCart(r.key, { name: r.name, price: r.price, sub: 'Samsung', img: r.img })} style={{ background: 'none', border: '1.5px solid var(--line)', borderRadius: 10, padding: 9, font: 'inherit', fontSize: 13, fontWeight: 700, color: 'var(--text)', cursor: 'pointer' }}>{t.quickAdd}</button>
             </div>
           ))}

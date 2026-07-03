@@ -25,6 +25,7 @@ export interface AppState {
   wish: Record<string, boolean>
   // ---- session ----
   slide: number
+  heroPaused: boolean
   sort: string
   offersOnly: boolean
   fSel: Record<string, boolean>
@@ -67,6 +68,7 @@ export interface AppState {
   toggleTheme: () => void
   setSlide: (i: number) => void
   nextSlide: () => void
+  setHeroPaused: (b: boolean) => void
   addToCart: (key: string, def: CartCustom) => void
   incItem: (id: string) => void
   decItem: (id: string) => void
@@ -123,6 +125,7 @@ export const useStore = create<AppState>()(
       ],
       wish: { p2: true, p7: true },
       slide: 0,
+      heroPaused: false,
       sort: 'newest',
       offersOnly: false,
       fSel: {},
@@ -169,6 +172,7 @@ export const useStore = create<AppState>()(
       toggleTheme: () => set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
       setSlide: (i) => set({ slide: i }),
       nextSlide: () => set((s) => ({ slide: (s.slide + 1) % 3 })),
+      setHeroPaused: (b) => set({ heroPaused: b }),
 
       addToCart: (key, def) => {
         set((s) => {

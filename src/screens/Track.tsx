@@ -36,7 +36,7 @@ export function Track() {
             <div><p style={{ margin: 0, fontSize: 11, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--faint)' }}>{t.orderNumber}</p><p style={{ margin: '2px 0 0', fontSize: 22, fontWeight: 800 }}>#CL-99281</p></div>
             <span style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'var(--chip)', color: 'var(--chipText)', padding: '7px 14px', borderRadius: 999, fontSize: 13, fontWeight: 700 }}><Icon name="local_shipping" size={17} />{t.outForDelivery}</span>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, borderTop: '1px solid var(--line2)', paddingTop: 16 }}>
+          <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, borderTop: '1px solid var(--line2)', paddingTop: 16 }}>
             <div><p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{t.estDelivery}</p><p style={{ margin: '2px 0 0', fontSize: 16, fontWeight: 800, color: 'var(--pri)' }}>{t.oct26}</p><p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{t.by8pm}</p></div>
             <div><p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{t.courier}</p><p style={{ margin: '2px 0 0', fontSize: 16, fontWeight: 700 }}>CityExpress Logistics</p><p style={{ margin: 0, fontSize: 13, color: 'var(--pri)' }}>{t.trackRef}: CE-48291047</p></div>
           </div>

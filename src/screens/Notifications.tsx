@@ -31,7 +31,7 @@ export function Notifications() {
         const unread = nf.baseUnread && !notifRead && !notifSeen[i]
         return (
           <div key={i} style={{ background: 'var(--card)', border: '1px solid var(--line2)', borderRadius: 16, boxShadow: 'var(--shadow)', overflow: 'hidden' }}>
-            <div className="hoverTint" onClick={() => toggleNotif(i)} style={{ padding: '16px 18px', display: 'flex', gap: 14, alignItems: 'flex-start', cursor: 'pointer' }}>
+            <div className="hoverTint" role="button" tabIndex={0} aria-expanded={open} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleNotif(i) } }} onClick={() => toggleNotif(i)} style={{ padding: '16px 18px', display: 'flex', gap: 14, alignItems: 'flex-start', cursor: 'pointer' }}>
               <span style={{ width: 42, height: 42, borderRadius: 999, background: nf.iconBg, color: nf.iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name={nf.icon} size={20} /></span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p style={{ margin: 0, fontSize: 15, fontWeight: 800 }}>{nf.title}</p>

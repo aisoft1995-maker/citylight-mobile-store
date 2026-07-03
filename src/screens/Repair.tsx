@@ -60,7 +60,7 @@ export function Repair() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+          <div data-cl-grid-sm style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
             <div style={{ background: 'var(--panel)', border: '1px solid var(--line2)', borderRadius: 16, padding: 20, display: 'flex', gap: 16, alignItems: 'center' }}>
               <div style={{ width: 84, height: 84, background: 'var(--card)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 8, flexShrink: 0 }}><div aria-label="iPhone 15 Pro" style={{ width: '100%', height: '100%', backgroundImage: `url('${im('repairIphone')}')`, backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }} /></div>
               <div><p style={{ margin: 0, fontSize: 17, fontWeight: 800 }}>iPhone 15 Pro</p><p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--muted)' }}>{t.serial}: XXXX-XXXX-9921</p><p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{t.issue}: {t.crackedDisplay}</p></div>
@@ -74,12 +74,12 @@ export function Repair() {
 
           <div style={{ background: 'var(--inkCard)', borderRadius: 16, padding: '22px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
-              <span style={{ width: 44, height: 44, borderRadius: 999, background: 'rgba(120,160,255,0.18)', color: '#9dbdff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="support_agent" size={22} /></span>
-              <div><p style={{ margin: 0, fontSize: 17, fontWeight: 800, color: '#fff' }}>{t.needAssistance}</p><p style={{ margin: '2px 0 0', fontSize: 13, color: '#aab3c8', maxWidth: 380 }}>{t.techsAvailable}</p></div>
+              <span style={{ width: 44, height: 44, borderRadius: 999, background: 'var(--inkSoft)', color: 'var(--amber)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="support_agent" size={22} /></span>
+              <div><p style={{ margin: 0, fontSize: 17, fontWeight: 800, color: 'var(--inkText)' }}>{t.needAssistance}</p><p style={{ margin: '2px 0 0', fontSize: 13, color: 'var(--inkMuted)', maxWidth: 380 }}>{t.techsAvailable}</p></div>
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
               <button onClick={() => go('chat')} style={{ display: 'flex', alignItems: 'center', gap: 8, background: GRAD, color: '#fff', border: 'none', borderRadius: 10, padding: '12px 20px', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}><Icon name="chat" size={18} />{t.liveChat}</button>
-              <button className="ghostBtn" style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'transparent', color: '#fff', border: '1px solid rgba(255,255,255,0.35)', borderRadius: 10, padding: '12px 20px', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}><Icon name="call" size={18} />{t.callStore}</button>
+              <button className="ghostBtn" style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'transparent', color: '#fff', border: '1px solid var(--inkLine)', borderRadius: 10, padding: '12px 20px', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}><Icon name="call" size={18} />{t.callStore}</button>
             </div>
           </div>
         </div>

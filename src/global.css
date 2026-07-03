@@ -1,29 +1,33 @@
-/* ===== CityLight tokens + base — ported verbatim from the design reference (elevation pass) ===== */
-html,body{margin:0;padding:0;background:#f4f6fa}
+/* ===== CityLight tokens + base — redesign pass: committed cobalt identity, no gradients ===== */
+html,body{margin:0;padding:0;background:#f5f6f9}
 *{box-sizing:border-box}
-::placeholder{color:#8a92a6;opacity:1}
+::placeholder{color:#79808f;opacity:1}
 :root{
---bg:#f4f6fa;--card:#ffffff;--panel:#eef1f6;--panel2:#e7ebf2;--field:#f4f7fd;
---text:#15171c;--muted:#3f4554;--faint:#6d7488;--line:#d5dbe8;--line2:#e9edf4;
---pri:#0058be;--btnA:#004fb4;--btnB:#3b82f6;
---chip:#dbe5ff;--chipText:#1a2f7a;--tint:rgba(0,88,190,0.09);
---header:rgba(246,248,252,0.85);--heroFrom:rgba(255,255,255,0.96);--heroMid:rgba(255,255,255,0.6);
+--bg:#f5f6f9;--card:#ffffff;--panel:#eef0f5;--panel2:#e7eaf1;--field:#f3f6fc;
+--text:#14161c;--muted:#3b414f;--faint:#5b6274;--line:#7b8296;--line2:#e8ebf2;
+--pri:#0a48c4;--btnA:#0a48c4;--btnB:#0a48c4;
+--chip:#dce6ff;--chipText:#173585;--tint:rgba(10,72,196,0.08);
+--header:rgba(246,248,252,0.88);--heroFrom:rgba(255,255,255,0.96);--heroMid:rgba(255,255,255,0.6);
 --err:#ba1a1a;--errSoft:#fde3e1;--ok:#0f7a3d;--okSoft:#def4e5;--warnSoft:#fdeacd;--warnText:#8a4b04;
---blueSoft:#dce7fd;--skySoft:#ecf3fe;--mediaBg:#eef2f8;--inkCard:#23262e;
---shadow:0 1px 2px rgba(30,58,138,0.05),0 12px 32px rgba(30,58,138,0.08);--shadowLg:0 2px 6px rgba(30,58,138,0.05),0 26px 52px rgba(30,58,138,0.17);--star:#f0a929;--glow:rgba(33,112,228,0.07);
+--blueSoft:#dce7fd;--skySoft:#ecf3fe;--mediaBg:#eef1f7;--mediaTop:#ffffff;--inkCard:#23262e;
+--ink:#0d1322;--inkSoft:#151d33;--inkText:#f3f6fc;--inkMuted:#aab5cc;--inkLine:rgba(255,255,255,0.09);--amber:#ffb84d;--amberInk:#241a08;
+--shadow:0 1px 2px rgba(20,32,70,0.05),0 8px 24px rgba(20,32,70,0.07);--shadowLg:0 2px 6px rgba(20,32,70,0.06),0 22px 44px rgba(20,32,70,0.14);--star:#cf8307;--glow:rgba(10,72,196,0.06);
 }
 [data-cl-theme="dark"]{
---bg:#0a0e15;--card:#161d29;--panel:#101623;--panel2:#1c2434;--field:#1c2536;
---text:#eceff6;--muted:#b3bcd0;--faint:#8f98b0;--line:#313c54;--line2:#232d40;
---pri:#a9c6ff;--btnA:#2563eb;--btnB:#60a5fa;
---chip:#243456;--chipText:#c3d3ff;--tint:rgba(155,187,255,0.12);
---header:rgba(10,14,21,0.82);--heroFrom:rgba(13,17,23,0.96);--heroMid:rgba(13,17,23,0.62);
+--bg:#0b0e15;--card:#151b28;--panel:#10151f;--panel2:#1b2231;--field:#1b2333;
+--text:#edf0f7;--muted:#b6bfd2;--faint:#959eb5;--line:#5a6a8f;--line2:#232c3f;
+--pri:#8fb3ff;--btnA:#2e63e7;--btnB:#2e63e7;
+--chip:#22335c;--chipText:#c5d4ff;--tint:rgba(143,179,255,0.12);
+--header:rgba(11,14,21,0.85);--heroFrom:rgba(13,17,23,0.96);--heroMid:rgba(13,17,23,0.62);
 --err:#ff9d94;--errSoft:#43201d;--ok:#7cdca4;--okSoft:#173626;--warnSoft:#41300f;--warnText:#f3c983;
---blueSoft:#1c2b4c;--skySoft:#16223a;--mediaBg:#e1e5ec;--inkCard:#1f2733;
---shadow:0 1px 2px rgba(0,0,0,0.3),0 14px 34px rgba(0,0,0,0.42);--shadowLg:0 2px 6px rgba(0,0,0,0.35),0 28px 56px rgba(0,0,0,0.6);--star:#f5b638;--glow:rgba(75,139,255,0.10);
+--blueSoft:#1c2b4c;--skySoft:#16223a;--mediaBg:#e3e7ee;--mediaTop:#f6f8fb;--inkCard:#1f2733;
+--ink:#121a2c;--inkSoft:#1a2440;--inkText:#f3f6fc;--inkMuted:#aab5cc;--inkLine:rgba(255,255,255,0.09);--amber:#ffb84d;--amberInk:#241a08;
+--shadow:0 1px 2px rgba(0,0,0,0.3),0 10px 28px rgba(0,0,0,0.4);--shadowLg:0 2px 6px rgba(0,0,0,0.35),0 24px 48px rgba(0,0,0,0.55);--star:#f5b638;--glow:rgba(75,139,255,0.09);
 }
 [data-cl-theme="dark"] ::placeholder{color:#7f89a0}
 @keyframes clFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes clRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rise{animation:clRise .55s cubic-bezier(0.16,1,0.3,1) backwards}
 @keyframes clPulse{0%,100%{box-shadow:0 0 0 0 rgba(75,139,255,0.5)}50%{box-shadow:0 0 0 8px rgba(75,139,255,0)}}
 @keyframes clToast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes clSlideL{from{transform:translateX(-105%)}to{transform:translateX(0)}}
@@ -39,21 +43,30 @@ html,body{margin:0;padding:0;background:#f4f6fa}
 [data-cl-theme="dark"] ::selection{background:#2c3f66;color:#dbe6ff}
 ::-webkit-scrollbar{width:11px;height:11px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#c1c9da;border-radius:999px;border:3px solid #f4f6fa}
-[data-cl-theme="dark"] ::-webkit-scrollbar-thumb{background:#39445c;border-color:#0a0e15}
+::-webkit-scrollbar-thumb{background:#c1c9da;border-radius:999px;border:3px solid #f5f6f9}
+[data-cl-theme="dark"] ::-webkit-scrollbar-thumb{background:#39445c;border-color:#0b0e15}
 input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px var(--tint)}
 button{-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(0.985)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:6px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 [data-cl-bottomnav]{display:none}
 @media (max-width:768px){
 [data-cl-topnav]{display:none}
 [data-cl-bottomnav]{display:flex}
 [data-cl-wa]{bottom:88px !important}
 [data-cl-search]{max-width:none !important}
+[data-cl-search-wrap]{order:3;flex-basis:100%;justify-content:stretch !important}
 [data-cl-main]{padding-bottom:80px}
+[data-cl-grid-sm]{grid-template-columns:1fr !important}
 }
 @media (max-width:900px){
 [data-cl-grid]{grid-template-columns:1fr !important}
+[data-cl-hero]{grid-template-columns:1fr !important;min-height:0 !important}
+[data-cl-hero-media]{order:-1;height:260px !important}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
 }
 
 /* ===== Material Symbols icon helper ===== */
@@ -80,6 +93,8 @@ button:active{transform:scale(0.985)}
 .pressable:active{transform:scale(0.97)}
 .footLink{transition:color .15s,text-decoration-color .15s}
 .footLink:hover{color:var(--pri);text-decoration-color:var(--pri) !important}
+.inkLink{transition:color .15s}
+.inkLink:hover{color:var(--amber) !important}
 .relBtn{transition:border-color .15s,color .15s}
 .relBtn:hover{border-color:var(--pri);color:var(--pri)}
 .trashBtn{transition:color .15s}

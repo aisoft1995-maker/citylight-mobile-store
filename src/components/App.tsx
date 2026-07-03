@@ -56,6 +56,7 @@ export function App() {
   const lang = useStore((s) => s.lang)
   const screen = useStore((s) => s.screen)
   const nextSlide = useStore((s) => s.nextSlide)
+  const heroPaused = useStore((s) => s.heroPaused)
   const dir = lang === 'ar' ? 'rtl' : 'ltr'
 
   useEffect(() => {
@@ -63,12 +64,14 @@ export function App() {
     document.documentElement.dir = dir
   }, [lang, dir])
 
-  // Hero autoplay — only while on Home.
+  // Hero autoplay — only while on Home; paused on hover/focus and for reduced-motion users.
   useEffect(() => {
     if (screen !== 'home') return
+    if (heroPaused) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setInterval(nextSlide, 6000)
     return () => clearInterval(id)
-  }, [screen, nextSlide])
+  }, [screen, nextSlide, heroPaused])
 
   const ScreenComp = SCREENS[screen]
 
@@ -77,7 +80,7 @@ export function App() {
       data-cl-theme={theme}
       lang={lang}
       dir={dir}
-      style={{ minHeight: '100vh', background: 'radial-gradient(1100px 480px at 82% -8%, var(--glow), transparent 62%),var(--bg)', color: 'var(--text)', fontFamily: "'Inter','Cairo',system-ui,sans-serif", fontSize: 15, lineHeight: 1.5, display: 'flex', flexDirection: 'column' }}
+      style={{ minHeight: '100vh', background: 'radial-gradient(1100px 480px at 82% -8%, var(--glow), transparent 62%),var(--bg)', color: 'var(--text)', fontFamily: "'Manrope','Cairo',system-ui,sans-serif", fontSize: 15, lineHeight: 1.5, display: 'flex', flexDirection: 'column' }}
     >
       <Header />
       <main data-cl-main style={{ flex: 1, width: '100%' }}>
